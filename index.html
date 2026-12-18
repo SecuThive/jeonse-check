@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<meta name="description" content="회원분들의 전월세 계약을 돕기 위해 만든 100% 무료 3분 셀프 점검 도구 — 보증금 안전(HUG 전세반환보증) 진단, 계약서 위험 특약 찾기와 필수 특약 7종, 계약일·잔금일·만기일 일정 체크. 참고용이니 계약 전 한 번 더 확인하세요. 입력한 내용은 서버로 전송되거나 저장되지 않습니다. (기준일 2026-12-18)">
+<meta name="theme-color" content="#12305f">
+<title>전월세 안심 체크 — 계약 전 3분 셀프 점검</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#12305f;
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --blue-deep:#1740a8;
+  --blue-soft:#eaf1fe;
+  --blue-tint:#f2f6ff;
+  --ink:#191f28;
+  --ink-2:#3d4a5c;
+  --ink-3:#5b6779;
+  --line:#e4e8f0;
+  --line-soft:#eef1f6;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --green:#0d8a4a;
+  --green-bg:#eaf8ef;
+  --green-line:#a6dfbc;
+  --amber:#a85a06;
+  --amber-bg:#fff5df;
+  --amber-line:#f0c875;
+  --red:#c4271d;
+  --red-bg:#fdecea;
+  --red-line:#f2b0aa;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -14px rgba(16,24,40,.20);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:18px;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Nanum Gothic",sans-serif;
+  font-size:1rem;line-height:1.6;letter-spacing:-0.01em;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none !important}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+
+/* ---------- header ---------- */
+.app-header{background:linear-gradient(135deg,#0e2a5c 0%,#173f8f 55%,#2563eb 100%);color:#fff;padding:10px 0}
+.header-inner{display:flex;align-items:center;gap:10px}
+.brand-mark{font-size:1.3rem;line-height:1;background:rgba(255,255,255,.16);border-radius:12px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none}
+.header-text{min-width:0}
+.app-header h1{font-size:1.34rem;line-height:1.2;letter-spacing:-0.02em;font-weight:900}
+.tagline{font-size:0.77rem;line-height:1.35;color:#d7e4ff;margin-top:2px;font-weight:600}
+.privacy-ribbon{background:#e7f7ee;color:#0b5a31;border-bottom:1px solid #c8e9d6;font-size:0.79rem;font-weight:700;line-height:1.3;padding:5px 12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guide-banner{background:#fff8e6;border-bottom:1px solid #efd58f;color:#5a4300;padding:7px 14px;text-align:center;font-size:0.8rem;font-weight:700;line-height:1.45}
+.guide-banner .gb-inner{max-width:868px;margin:0 auto}
+.guide-banner .gb-free{display:inline-block;background:#0d8a4a;color:#fff;border-radius:999px;padding:1px 9px;font-weight:900;font-size:0.78rem;margin-right:4px;vertical-align:1px;white-space:nowrap}
+.guide-banner b{font-weight:900;color:#8a5300}
+
+/* ---------- tabs (segmented) ---------- */
+.tabs{
+  position:sticky;top:0;z-index:30;
+  background:rgba(247,248,250,.95);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  padding:6px 16px;border-bottom:1px solid rgba(15,23,42,.06);
+}
+.tabs-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e7ebf2;border-radius:16px;padding:4px}
+.tab{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:transparent;color:#48556b;border:0;border-radius:12px;
+  padding:6px 4px;min-height:56px;font-weight:800;font-size:0.9rem;line-height:1.22;text-align:left;
+  transition:background .15s,color .15s,box-shadow .15s,transform .05s;
+}
+.tab:active{transform:scale(.985)}
+.tab .tab-num{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:24px;height:24px;border-radius:50%;background:#cfd7e4;color:#34425a;font-size:0.82rem;font-weight:900;
+}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 10px -2px rgba(37,99,235,.45)}
+.tab[aria-selected="true"] .tab-num{background:#fff;color:var(--blue-dark)}
+@media (max-width:359px){
+  .tab{font-size:0.8rem;gap:4px;padding:5px 2px}
+  .tab .tab-num{width:20px;height:20px;font-size:0.76rem}
+}
+
+/* ---------- panels & cards ---------- */
+main{padding-top:12px}
+.panel{animation:fade .18s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.step-head{margin:0 0 10px}
+.step-badge{display:inline-block;background:var(--blue-soft);color:var(--blue-dark);font-size:0.8rem;font-weight:900;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.step-head h2{font-size:1.22rem;line-height:1.3;letter-spacing:-0.02em;font-weight:900}
+.lead{font-size:0.9rem;color:var(--ink-2);margin-top:5px;line-height:1.5}
+.card{
+  background:var(--card);border:1px solid rgba(15,23,42,.05);border-radius:var(--radius);
+  padding:14px 14px;margin-bottom:10px;box-shadow:var(--shadow);
+}
+.card > h3{display:flex;align-items:center;gap:8px;font-size:1.06rem;line-height:1.35;font-weight:900;letter-spacing:-0.01em}
+.card > h3 .num{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:28px;height:28px;border-radius:10px;background:var(--blue-soft);color:var(--blue-dark);font-size:0.9rem;font-weight:900;
+}
+.card-desc{font-size:0.9rem;color:var(--ink-3);line-height:1.5;margin-top:6px}
+
+/* ---------- demo bar ---------- */
+.demo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.demo-title{flex:1 1 100%;font-size:0.82rem;font-weight:800;color:var(--ink-3);line-height:1.3}
+.demo-btns{display:flex;gap:8px;width:100%}
+.demo-btn{flex:1;min-height:46px;border-radius:12px;font-weight:900;font-size:0.94rem;padding:6px 6px;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:transform .05s,filter .12s}
+.demo-btn:active{transform:scale(.985)}
+.demo-safe{background:#e7f7ee;color:#0a6e3b;border:1.5px solid #a6dfbc}
+.demo-safe:hover{filter:brightness(.98)}
+.demo-danger{background:#fdecea;color:#b3261e;border:1.5px solid #f2b0aa}
+.demo-danger:hover{filter:brightness(.98)}
+@media (min-width:760px){
+  .demo-bar{flex-wrap:nowrap;padding:10px 14px}
+  .demo-title{flex:0 0 auto}
+  .demo-btns{width:auto;margin-left:auto}
+  .demo-btn{flex:none;padding:6px 18px}
+}
+
+/* ---------- fields ---------- */
+.field{display:block;margin-top:14px}
+.field-label{display:block;font-weight:800;font-size:1rem;line-height:1.4;margin-bottom:7px}
+.field-label small{font-weight:700;color:var(--ink-3);font-size:0.82em}
+.hint{font-size:0.85rem;color:var(--ink-3);line-height:1.5;margin-top:6px}
+.input-wrap{position:relative}
+.input-wrap input{padding-right:64px}
+input[type="text"],input[type="date"],textarea{
+  width:100%;min-height:56px;padding:12px 14px;font-size:1.12rem;font-weight:800;
+  border:1.5px solid transparent;border-radius:14px;background:#f2f4f8;color:var(--ink);
+  transition:border-color .12s,box-shadow .12s,background .12s;
+}
+input[type="text"]::placeholder,textarea::placeholder{color:#8a95ab;font-weight:500;font-size:0.95rem}
+input:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.15);outline:none}
+.unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--ink-3);font-size:0.95rem;pointer-events:none}
+.readout{display:block;font-size:0.93rem;font-weight:800;color:var(--blue-dark);line-height:1.45;margin-top:6px;min-height:1.35em}
+.readout.muted{color:var(--ink-3);font-weight:600}
+textarea{min-height:170px;line-height:1.6;font-weight:600;font-size:1.05rem;resize:vertical}
+
+/* quick amount buttons */
+.quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.qbtn{
+  min-height:44px;padding:4px 2px;border-radius:10px;border:1.5px solid transparent;background:#edf3fd;
+  color:var(--blue-dark);font-weight:900;font-size:0.86rem;line-height:1;white-space:nowrap;
+  transition:background .12s,transform .05s;
+}
+.qbtn:active{transform:scale(.97);background:#e0ebff}
+.qbtn.qreset{background:#f1f3f6;color:var(--ink-3)}
+
+/* chip radios */
+.chip-grid{display:grid;gap:8px}
+.chip-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.chip-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.chip{position:relative;display:block;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.chip-text{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:56px;padding:8px 6px;border:1.5px solid #dfe4ec;border-radius:14px;background:#fff;
+  font-weight:800;font-size:0.96rem;line-height:1.28;color:var(--ink-2);
+  transition:background .12s,border-color .12s,color .12s,box-shadow .12s;
+}
+.chip-text small{font-size:0.75rem;font-weight:700;color:var(--ink-3);margin-top:2px}
+.chip input:checked + .chip-text{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark);box-shadow:inset 0 0 0 1px var(--blue)}
+.chip input:checked + .chip-text small{color:var(--blue-dark)}
+.chip input:focus-visible + .chip-text{outline:3px solid var(--blue);outline-offset:2px}
+.chip:active .chip-text{transform:scale(.99)}
+.tri-question{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:56px;padding:12px 20px;border-radius:14px;border:2px solid transparent;
+  font-weight:900;font-size:1.02rem;line-height:1.3;text-align:center;
+  transition:transform .05s,filter .12s,background .12s;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 14px -6px rgba(37,99,235,.55)}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-ghost{background:#fff;color:var(--ink-2);border-color:#cfd6e3}
+.btn-big{width:100%;min-height:58px;font-size:1.08rem}
+.btn-copy{background:#eaf1fe;color:var(--blue-dark);border-color:transparent;min-height:52px;width:100%;font-size:1rem}
+.btn-copy.copied{background:#dff3e4;color:#0f5c2e}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cta-row{display:flex;flex-direction:column;gap:10px;margin:4px 0 14px}
+.mini-label{font-size:0.88rem;font-weight:800;color:var(--ink-3);width:100%;margin-top:2px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ex-btn{
+  background:#fff7f5;border:1.5px solid #f0b3ab;color:#8f1d16;border-radius:999px;
+  padding:9px 14px;font-weight:800;font-size:0.9rem;min-height:44px;line-height:1.25;
+}
+.ex-btn:hover{background:#fde5e2}
+
+/* ---------- signal / result ---------- */
+.sig-card{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;
+  border-radius:20px;padding:16px 16px 18px;margin-bottom:12px;color:#fff;
+  box-shadow:0 12px 26px -14px rgba(16,24,40,.45);
+}
+.sig-card.sig-red{background:linear-gradient(135deg,#e5484d 0%,#c4271d 100%)}
+.sig-card.sig-amber{background:linear-gradient(135deg,#e08a00 0%,#b45309 100%)}
+.sig-card.sig-green{background:linear-gradient(135deg,#12a15f 0%,#0a7a45 100%)}
+.sig-card.sig-pending{background:#eef1f6;color:var(--ink);box-shadow:var(--shadow)}
+.sig-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sig-tag{font-size:0.8rem;font-weight:800;letter-spacing:-0.01em;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;line-height:1.4}
+.traffic{display:flex;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.35);flex:none}
+.lamp{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.28)}
+.sig-red .lamp-red{background:#ff5a4f;box-shadow:0 0 10px #ff5a4f}
+.sig-amber .lamp-amber{background:#ffb020;box-shadow:0 0 10px #ffb020}
+.sig-green .lamp-green{background:#3ddc7a;box-shadow:0 0 10px #3ddc7a}
+.sig-main{display:flex;align-items:center;gap:14px}
+.sig-icon{flex:none;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;line-height:1;color:#fff}
+.sig-text{flex:1 1 auto;min-width:0}
+.signal-label{font-size:2.6rem;line-height:1.05;font-weight:900;letter-spacing:-0.02em;color:#fff}
+.signal-sub{font-size:0.96rem;line-height:1.45;font-weight:700;color:rgba(255,255,255,.96);margin-top:4px}
+.sig-pending .sig-tag{background:rgba(15,23,42,.07);color:var(--ink-2)}
+.sig-pending .sig-icon{background:#dfe4ee;color:#55627a;font-size:1.7rem}
+.sig-pending .signal-label{color:#44526e;font-size:2.1rem}
+.sig-pending .signal-sub{color:var(--ink-2)}
+
+.two-col{display:grid;gap:12px;align-items:start;margin-bottom:12px}
+@media (min-width:800px){.two-col{grid-template-columns:1fr 1fr}}
+.box{background:#fff;border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,.05)}
+.box h3{font-size:1.04rem;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.summary-list{counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.summary-list li{background:#f6f8fc;border-radius:12px;padding:10px 12px 10px 40px;position:relative;font-size:0.95rem;line-height:1.55;font-weight:600;counter-increment:s}
+.summary-list li::before{
+  content:counter(s);position:absolute;left:10px;top:11px;width:22px;height:22px;border-radius:50%;
+  background:var(--blue);color:#fff;font-weight:900;font-size:0.78rem;display:flex;align-items:center;justify-content:center;
+}
+.summary-list li b{font-weight:900;color:var(--ink);font-size:1.02rem}
+.todo-box{background:var(--blue-tint);border-color:#d9e5fb}
+.todo-list li{position:relative;padding:9px 0 9px 30px;font-size:0.95rem;line-height:1.55;font-weight:700;border-bottom:1px dashed #cddbf5}
+.todo-list li:last-child{border-bottom:0}
+.todo-list li::before{content:"✔";position:absolute;left:2px;top:9px;color:var(--blue);font-weight:900}
+.todo-list li.red::before{content:"!";color:var(--red);background:var(--red-bg);border-radius:50%;width:20px;height:20px;font-size:0.85rem;display:flex;align-items:center;justify-content:center;top:11px}
+.todo-list li.amber::before{content:"!";color:var(--amber);background:var(--amber-bg);border-radius:50%;width:20px;height:20px;font-size:0.85rem;display:flex;align-items:center;justify-content:center;top:11px}
+.todo-head{display:block;font-weight:900;font-size:0.97rem;line-height:1.5;color:var(--ink)}
+.todo-body{display:block;font-weight:600;color:var(--ink-2);font-size:0.93rem;line-height:1.55;margin-top:2px}
+.todo-list li.plain .todo-body{font-weight:700;color:var(--ink);font-size:0.95rem}
+
+.detail{margin-bottom:12px}
+.detail-title{font-size:1.1rem;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;gap:8px;line-height:1.35;margin-bottom:10px}
+.chiplet{display:inline-block;background:#eef2fa;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;font-size:0.76rem;font-weight:800;padding:2px 10px}
+.big-number{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:2.35rem;font-weight:900;letter-spacing:-0.02em;line-height:1.12;margin:4px 0 10px}
+.band{display:inline-block;font-size:0.86rem;font-weight:900;padding:4px 12px;border-radius:999px;letter-spacing:0}
+.band-green{background:#dff3e4;color:#0f5c2e;border:1px solid var(--green-line)}
+.band-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.band-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-line)}
+.gauge{margin:8px 0 12px}
+.gauge-track{position:relative;height:16px;border-radius:999px;background:linear-gradient(90deg,#22b573 0%,#22b573 70%,#f0b429 70%,#f0b429 80%,#ef8a2a 80%,#ef8a2a 90%,#e04036 90%,#e04036 100%)}
+.gauge-marker{position:absolute;top:-5px;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--ink);transform:translateX(-50%);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.gauge-scale{position:relative;height:20px;margin-top:8px}
+.gauge-scale span{position:absolute;top:0;transform:translateX(-50%);font-size:0.78rem;font-weight:800;color:var(--ink-3);white-space:nowrap}
+.gauge-scale span:first-child{transform:none}
+.gauge-scale span.g90{transform:translateX(-100%)}
+.gauge-scale span.g100{transform:translateX(-100%)}
+@media (max-width:430px){
+  .gauge-scale span.g80,.gauge-scale span.g100{display:none}
+  .gauge-scale span.g90{transform:translateX(-50%)}
+}
+.calc-line{background:#f6f8fc;border-radius:12px;padding:10px 12px;font-size:0.94rem;line-height:1.6;font-weight:600;color:var(--ink-2)}
+.calc-line b{color:var(--ink);font-weight:900}
+.fine{font-size:0.84rem;color:var(--ink-3);line-height:1.55;margin-top:8px}
+.fine.center{text-align:center}
+.stress{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.stress-row{background:#f6f8fc;border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;font-size:0.93rem;font-weight:600;line-height:1.55}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:0.8rem;font-weight:900;vertical-align:1px}
+.tag-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-line)}
+.tag-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.tag-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+
+.verdict{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;font-weight:800;font-size:0.98rem;line-height:1.5;margin:8px 0 12px;border:2px solid}
+.verdict .v-ic{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;color:#fff}
+.verdict-ok{background:var(--green-bg);border-color:var(--green-line);color:#0f5c2e}
+.verdict-ok .v-ic{background:var(--green)}
+.verdict-warn{background:var(--amber-bg);border-color:var(--amber-line);color:#6f4300}
+.verdict-warn .v-ic{background:#b26a00}
+.verdict-bad{background:var(--red-bg);border-color:var(--red-line);color:#7e1a14}
+.verdict-bad .v-ic{background:var(--red)}
+
+.hug-stats{display:flex;flex-direction:column;background:#f6f8fc;border-radius:14px;padding:2px 12px;margin:10px 0}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed #dfe5ef}
+.stat:last-child{border-bottom:0}
+.stat-k{font-size:0.88rem;font-weight:700;color:var(--ink-2);line-height:1.4}
+.stat-v{font-size:1rem;font-weight:900;color:var(--ink);white-space:nowrap}
+.hug-more{margin:10px 0 4px}
+.hug-more > summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:10px 12px;border-radius:12px;background:var(--blue-tint);color:var(--blue-dark);font-weight:800;font-size:0.92rem}
+.hug-more > summary::-webkit-details-marker{display:none}
+.hug-more > summary::after{content:"▾";font-size:0.9rem;flex:none}
+.hug-more[open] > summary::after{content:"▴"}
+.hug-more .calc-box{margin-bottom:4px}
+
+.calc-box{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 12px;background:#fff}
+.calc-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:10px 12px;border-bottom:1px solid var(--line-soft);font-size:0.93rem;line-height:1.5}
+.calc-row:last-child{border-bottom:0}
+.calc-row span{color:var(--ink-2);font-weight:600}
+.calc-row b{font-weight:900;white-space:nowrap}
+.calc-row.total{background:#eef3ff;font-weight:800}
+.calc-row.total b{color:var(--blue-dark)}
+
+.rule-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.rule-list li{display:flex;gap:10px;padding:12px;border-radius:14px;background:#f8fafc;border:1px solid #edf0f5}
+.rule-ic{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.92rem}
+.rule-list li.rule-pass{background:#f3fbf6;border-color:#d6eedf}
+.rule-pass .rule-ic{background:#d6f2e1;color:#0a6e3b}
+.rule-list li.rule-fail{background:#fef5f4;border-color:#f8d5d1}
+.rule-fail .rule-ic{background:#fbdcd8;color:var(--red)}
+.rule-list li.rule-unknown{background:#fffaf0;border-color:#f7e3b8}
+.rule-unknown .rule-ic{background:#fbe8bd;color:#8a5300}
+.rule-info .rule-ic{background:#e8ecf3;color:#4a5870}
+.rule-body{min-width:0;flex:1}
+.rule-name{font-weight:800;font-size:0.96rem;line-height:1.45}
+.rule-calc{font-size:0.91rem;color:var(--ink-2);line-height:1.55;margin-top:2px;font-weight:600}
+.rule-extra{font-size:0.85rem;color:var(--ink-3);line-height:1.5;margin-top:2px}
+.rule-note{font-size:0.91rem;font-weight:800;margin-top:3px;line-height:1.5}
+.rule-pass .rule-note{color:#0f5c2e}
+.rule-fail .rule-note{color:var(--red)}
+.rule-unknown .rule-note{color:#8a5300}
+.rule-info .rule-note{color:var(--ink-3);font-weight:700}
+
+.check-list li{position:relative;padding:9px 0 9px 32px;border-bottom:1px dashed var(--line-soft);font-size:0.95rem;line-height:1.55;font-weight:600}
+.check-list li:last-child{border-bottom:0}
+.check-list li::before{content:"☐";position:absolute;left:4px;top:8px;font-size:1.2rem;color:var(--blue);font-weight:900}
+.check-list small{display:block;font-size:0.84rem;color:var(--ink-3);font-weight:600}
+
+.info-list li{position:relative;padding:8px 0 8px 24px;font-size:0.94rem;line-height:1.58;font-weight:600;border-bottom:1px dashed var(--line-soft)}
+.info-list li:last-child{border-bottom:0}
+.info-list li::before{content:"•";position:absolute;left:6px;top:7px;color:var(--blue);font-weight:900;font-size:1.15rem}
+
+/* ---------- clause results ---------- */
+.clause-summary{border-radius:14px;padding:14px 16px;font-weight:800;line-height:1.55;font-size:0.98rem;border:2px solid;margin-top:14px}
+.cs-bad{background:var(--red-bg);border-color:var(--red-line);color:#7e1a14}
+.cs-warn{background:var(--amber-bg);border-color:var(--amber-line);color:#6f4300}
+.cs-ok{background:var(--green-bg);border-color:var(--green-line);color:#0f5c2e}
+.cs-empty{background:#eef2f9;border-color:#c5cfe2;color:#44526e}
+.cs-counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cs-count{background:#fff;border-radius:999px;padding:3px 12px;font-size:0.86rem;font-weight:900;border:1px solid currentColor}
+.issue{border:1.5px solid var(--line);border-left-width:8px;border-radius:14px;padding:14px 14px 12px;margin-top:12px;background:#fff}
+.issue.issue-high{border-color:#f0b3ab;border-left-color:var(--red);background:#fffafa}
+.issue.issue-mid{border-color:#efcd85;border-left-color:#c47a00;background:#fffdf7}
+.issue-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px}
+.badge{display:inline-block;border-radius:8px;padding:2px 10px;font-size:0.8rem;font-weight:900;color:#fff}
+.badge-high{background:var(--red)}
+.badge-mid{background:#b26a00}
+.badge-tag{display:inline-block;border:1.5px solid #8b97ad;color:#4a5870;border-radius:999px;padding:1px 10px;font-size:0.76rem;font-weight:800;background:#fff}
+.issue h4{font-size:1.02rem;font-weight:900;line-height:1.4;width:100%}
+.quote{background:#fff;border-left:4px solid #9aa6bc;border-radius:0 8px 8px 0;padding:8px 12px;font-size:0.92rem;line-height:1.55;color:var(--ink-2);font-weight:600;margin:6px 0 10px}
+.why,.act{font-size:0.94rem;line-height:1.6;margin-top:8px;font-weight:600}
+.why b,.act b{display:inline-block;font-weight:900;margin-right:4px}
+.why b{color:#7e1a14}
+.issue-mid .why b{color:#7a4700}
+.act{background:#f2f7ff;border-radius:10px;padding:9px 11px}
+.act b{color:var(--blue-dark)}
+.missing-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.missing-box h4{font-size:0.96rem;font-weight:900;margin-bottom:6px}
+.missing-list li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:0.9rem;line-height:1.5;font-weight:600;border-bottom:1px dashed var(--line-soft)}
+.missing-list li:last-child{border-bottom:0}
+.mk{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:900}
+.mk-found{background:#dff3e4;color:#0f5c2e}
+.mk-miss{background:#e8ecf4;color:#5a6782}
+
+/* ---------- required clauses ---------- */
+.clause-card{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-top:12px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.clause-head{display:flex;align-items:center;gap:10px}
+.clause-no{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;background:#0f766e;color:#fff;font-weight:900;font-size:0.92rem}
+.clause-head h4{font-size:1.02rem;font-weight:900;line-height:1.4}
+.clause-when{font-size:0.88rem;color:var(--ink-3);line-height:1.55;margin:6px 0 8px;font-weight:600}
+.clause-text{background:#f5f7fb;border:1px solid #e2e8f2;border-radius:12px;padding:10px 12px;font-size:0.93rem;line-height:1.65;font-weight:600;color:var(--ink-2);margin-bottom:10px}
+
+/* ---------- timeline ---------- */
+.tl-summary{display:flex;flex-direction:column;gap:6px}
+.tl-today{font-size:0.98rem;font-weight:700;color:var(--ink-2)}
+.tl-next{font-size:1.04rem;font-weight:800;line-height:1.5}
+.tl-item{background:#fff;border:1px solid var(--line);border-left:8px solid var(--line);border-radius:16px;padding:15px 15px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tl-item.tl-contract{border-left-color:#2563eb}
+.tl-item.tl-balance{border-left-color:#c4271d}
+.tl-item.tl-hug{border-left-color:#0f766e}
+.tl-item.tl-renew{border-left-color:#6d28d9}
+.tl-when{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tl-date{font-size:1.18rem;font-weight:900;letter-spacing:-0.01em}
+.tl-dday{display:inline-block;border-radius:999px;padding:2px 12px;font-size:0.84rem;font-weight:900;border:1.5px solid}
+.tl-dday.future{background:#eef2fa;color:#33405c;border-color:#b9c3d8}
+.tl-dday.soon{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.tl-dday.today{background:var(--blue);color:#fff;border-color:var(--blue-dark)}
+.tl-dday.past{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.tl-dday.na{background:#eef2fa;color:#5a6782;border-color:#c9d2e3}
+.tl-title{font-size:1.06rem;font-weight:900;line-height:1.4;margin-top:6px}
+.tl-lead{font-size:0.95rem;line-height:1.6;font-weight:600;color:var(--ink-2);margin-top:6px}
+.tl-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.tl-list li{position:relative;padding:8px 10px 8px 30px;background:#f6f8fc;border-radius:10px;font-size:0.92rem;line-height:1.55;font-weight:600}
+.tl-list li::before{content:"✓";position:absolute;left:9px;top:8px;color:var(--blue);font-weight:900}
+.tl-list li b{font-weight:900}
+.warn-box{background:var(--red-bg);border:2px solid var(--red-line);color:#7e1a14;border-radius:12px;padding:10px 14px;font-weight:800;font-size:0.94rem;line-height:1.5;margin-bottom:12px}
+.empty-tl{background:#fff;border:2px dashed #d5dbe6;border-radius:16px;padding:22px 16px;text-align:center;font-size:0.96rem;font-weight:700;color:var(--ink-3);line-height:1.6}
+
+/* ---------- footer notice & toast ---------- */
+.site-footer{background:#eef1f6;border-top:1px solid #e2e6ee;color:#55627a;font-size:0.8rem;line-height:1.55;padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px));margin-top:6px}
+.site-footer .fn-inner{max-width:868px;margin:0 auto}
+.site-footer p{margin:0}
+.site-footer .fn-privacy{color:#0b5a31;font-weight:700;margin-bottom:6px}
+.site-footer b{color:#3d4a5c;font-weight:800}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);
+  background:#111c33;color:#fff;padding:11px 18px;border-radius:12px;font-weight:800;font-size:0.95rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  z-index:70;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* desktop polish */
+@media (min-width:760px){
+  .app-header{padding:16px 0}
+  .app-header h1{font-size:1.55rem}
+  .tagline{font-size:0.84rem}
+  .privacy-ribbon{font-size:0.84rem}
+  .guide-banner{font-size:0.86rem;padding:8px 16px}
+  .tab{font-size:0.98rem;min-height:58px}
+  .tab .tab-num{width:26px;height:26px;font-size:0.88rem}
+  .card{padding:20px 22px}
+  .step-head h2{font-size:1.45rem}
+  .lead{font-size:0.98rem}
+  textarea{min-height:190px}
+  .cta-row{flex-direction:row}
+  .cta-row .btn-primary{flex:1}
+  .btn-big{width:auto}
+  .big-number{font-size:2.6rem}
+  .signal-label{font-size:2.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <div class="brand-mark" aria-hidden="true">🏠</div>
+    <div class="header-text">
+      <h1>전월세 안심 체크</h1>
+      <p class="tagline">계약 전 3분 셀프 점검 · 설치 없이 바로 사용 · 100% 무료</p>
+    </div>
+  </div>
+</header>
+
+<div class="privacy-ribbon">🔒 입력 내용은 저장·전송 없이 이 화면에서만 계산돼요</div>
+
+<div class="guide-banner" role="note" aria-label="도구 안내">
+  <div class="gb-inner"><span class="gb-free">100% 무료</span> 회원분들의 전월세 계약에 도움이 되고자 제작한 도구예요. 참고용이라 정답이 아닐 수 있으니, 실제 계약 전 꼭 <b>한 번 더 확인</b>해 주세요.</div>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="점검 단계">
+  <div class="tabs-inner">
+    <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1" type="button">
+      <span class="tab-num">1</span><span>보증금<br>안전 진단</span>
+    </button>
+    <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1" type="button">
+      <span class="tab-num">2</span><span>계약서<br>특약 점검</span>
+    </button>
+    <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1" type="button">
+      <span class="tab-num">3</span><span>일정<br>체크</span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<noscript>
+  <div class="card"><p style="font-weight:800">이 도구는 인터넷 브라우저의 자바스크립트 기능이 켜져 있어야 계산됩니다. 브라우저 설정에서 자바스크립트를 켠 뒤 새로고침해 주세요.</p></div>
+</noscript>
+
+<!-- ===================== PANEL 1 ===================== -->
+<section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+  <div class="step-head">
+    <span class="step-badge">1단계 · 보증금 안전 진단</span>
+    <h2>이 보증금, 안전한지 바로 확인해요</h2>
+    <p class="lead">금액은 <b>만원</b> 단위 · 2억 5,000만 원 → <b>25000</b></p>
+  </div>
+
+  <div class="demo-bar" role="group" aria-label="예시로 바로 체험하기">
+    <span class="demo-title">✨ 예시로 바로 체험하기</span>
+    <div class="demo-btns">
+      <button class="demo-btn demo-safe" id="btnDemoSafe" type="button">🟢 안전 전세</button>
+      <button class="demo-btn demo-danger" id="btnDemoDanger" type="button">🔴 위험 빌라</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">1</span> 돈은 얼마인가요?</h3>
+
+    <div class="field">
+      <label class="field-label" for="deposit">보증금 <small>(만원)</small></label>
+      <div class="input-wrap">
+        <input id="deposit" name="deposit" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="예: 25000" aria-describedby="depositReadout">
+        <span class="unit" aria-hidden="true">만원</span>
+      </div>
+      <div class="quick-row" role="group" aria-label="보증금 빠른 금액 입력">
+        <button type="button" class="qbtn" data-quick-target="deposit" data-quick-add="10000">+1억</button>
+        <button type="button" class="qbtn" data-quick-target="deposit" data-quick-add="5000">+5천만</button>
+        <button type="button" class="qbtn" data-quick-target="deposit" data-quick-add="1000">+1천만</button>
+        <button type="button" class="qbtn qreset" data-quick-target="deposit" data-quick-add="">초기화</button>
+      </div>
+      <span class="readout muted" id="depositReadout">2억 5,000만 원이면 25000이라고 적으세요.</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="monthly">월세 <small>(만원) — 전세면 비워 두세요</small></label>
+      <div class="input-wrap">
+        <input id="monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="전세는 비워 두세요" aria-describedby="monthlyReadout">
+        <span class="unit" aria-hidden="true">만원</span>
+      </div>
+      <div class="quick-row" role="group" aria-label="월세 빠른 금액 입력">
+        <button type="button" class="qbtn" data-quick-target="monthly" data-quick-add="10">+10만</button>
+        <button type="button" class="qbtn" data-quick-target="monthly" data-quick-add="50">+50만</button>
+        <button type="button" class="qbtn" data-quick-target="monthly" data-quick-add="100">+100만</button>
+        <button type="button" class="qbtn qreset" data-quick-target="monthly" data-quick-add="">초기화</button>
+      </div>
+      <span class="readout muted" id="monthlyReadout">월세가 있으면 월세도 함께 계산해요. (예: 월 50만 원 → 50)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">2</span> 어떤 집인가요?</h3>
+
+    <div class="field" role="radiogroup" aria-labelledby="lbl-house">
+      <span class="field-label" id="lbl-house">주택 유형</span>
+      <div class="chip-grid cols-2">
+        <label class="chip"><input type="radio" name="houseType" value="apartment" checked><span class="chip-text">아파트</span></label>
+        <label class="chip"><input type="radio" name="houseType" value="villa"><span class="chip-text">빌라·연립·다세대</span></label>
+        <label class="chip"><input type="radio" name="houseType" value="officetel"><span class="chip-text">오피스텔</span></label>
+        <label class="chip"><input type="radio" name="houseType" value="house"><span class="chip-text">단독·다가구</span></label>
+      </div>
+      <p class="hint" id="houseHint"></p>
+    </div>
+
+    <div class="field" role="radiogroup" aria-labelledby="lbl-region">
+      <span class="field-label" id="lbl-region">집이 있는 지역</span>
+      <div class="chip-grid cols-2">
+        <label class="chip"><input type="radio" name="region" value="metro" checked><span class="chip-text">수도권<small>서울·경기·인천</small></span></label>
+        <label class="chip"><input type="radio" name="region" value="nonmetro"><span class="chip-text">비수도권<small>그 밖의 지방</small></span></label>
+      </div>
+      <p class="hint">HUG 보증 한도가 달라요. 수도권은 7억 원, 비수도권은 5억 원까지예요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">3</span> 집값은 얼마로 보나요?</h3>
+    <div class="field" role="radiogroup" aria-labelledby="lbl-price-mode">
+      <span class="field-label" id="lbl-price-mode">집값을 무엇으로 적을까요?</span>
+      <div class="chip-grid cols-2">
+        <label class="chip"><input type="radio" name="priceMode" value="market" checked><span class="chip-text">시세<small>매매 시세 (KB·네이버부동산 등)</small></span></label>
+        <label class="chip"><input type="radio" name="priceMode" value="official"><span class="chip-text">공시가격<small>정부가 고시한 가격</small></span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label" id="priceFieldLabel" for="price">시세 <small>(만원)</small></label>
+      <div class="input-wrap">
+        <input id="price" name="price" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="예: 30000" aria-describedby="priceReadout">
+        <span class="unit" aria-hidden="true">만원</span>
+      </div>
+      <div class="quick-row" role="group" aria-label="집값 빠른 금액 입력">
+        <button type="button" class="qbtn" data-quick-target="price" data-quick-add="10000">+1억</button>
+        <button type="button" class="qbtn" data-quick-target="price" data-quick-add="5000">+5천만</button>
+        <button type="button" class="qbtn" data-quick-target="price" data-quick-add="1000">+1천만</button>
+        <button type="button" class="qbtn qreset" data-quick-target="price" data-quick-add="">초기화</button>
+      </div>
+      <span class="readout muted" id="priceReadout">시세를 모르면 공시가격으로 바꿔 적으세요. HUG는 공시가격×140%를 주택가격으로 봐요.</span>
+    </div>
+    <p class="hint">아파트는 시세(KB부동산 등) 기준이에요. 빌라·연립·다세대는 공시가격밖에 모르는 경우가 많아 '공시가격'을 누르면 됩니다.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">4</span> 등기부등본·건축물대장에서 확인할 것</h3>
+    <p class="card-desc">모르면 '아직 모름'을 그대로 두세요. 확인한 뒤 '없음'을 골라 주시면 결과가 바뀝니다.</p>
+
+    <div class="field">
+      <label class="field-label" for="seniorDebt">선순위 근저당 채권최고액 <small>(만원) — 등기부 을구</small></label>
+      <div class="input-wrap">
+        <input id="seniorDebt" name="seniorDebt" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="없으면 비워 두세요" aria-describedby="seniorDebtReadout">
+        <span class="unit" aria-hidden="true">만원</span>
+      </div>
+      <div class="quick-row" role="group" aria-label="선순위 근저당 빠른 금액 입력">
+        <button type="button" class="qbtn" data-quick-target="seniorDebt" data-quick-add="10000">+1억</button>
+        <button type="button" class="qbtn" data-quick-target="seniorDebt" data-quick-add="5000">+5천만</button>
+        <button type="button" class="qbtn" data-quick-target="seniorDebt" data-quick-add="1000">+1천만</button>
+        <button type="button" class="qbtn qreset" data-quick-target="seniorDebt" data-quick-add="">초기화</button>
+      </div>
+      <span class="readout muted" id="seniorDebtReadout">나보다 먼저 돈을 받는 순위(선순위)의 담보 대출이에요. 등기부등본 을구(담보권)에 적힌 '채권최고액'을 모두 더한 금액. 없으면 비워 두세요.</span>
+    </div>
+
+    <div class="field tri-question" role="radiogroup" aria-labelledby="lbl-rights">
+      <span class="field-label" id="lbl-rights">갑구에 경매·압류·가압류·가등기가 있나요?</span>
+      <div class="chip-grid cols-3">
+        <label class="chip"><input type="radio" name="rightsIssue" value="none"><span class="chip-text">없음</span></label>
+        <label class="chip"><input type="radio" name="rightsIssue" value="yes"><span class="chip-text">있음</span></label>
+        <label class="chip"><input type="radio" name="rightsIssue" value="unknown" checked><span class="chip-text">아직 모름</span></label>
+      </div>
+      <p class="hint">등기부등본 갑구(소유권)에서 확인해요. 이런 권리침해가 하나라도 있으면 HUG 보증에 들 수 없어요.</p>
+    </div>
+
+    <div class="field tri-question" id="violationField" role="radiogroup" aria-labelledby="lbl-violation">
+      <span class="field-label" id="lbl-violation">건축물대장에 위반건축물(불법 증축 등)로 되어 있나요?</span>
+      <div class="chip-grid cols-3">
+        <label class="chip"><input type="radio" name="violation" value="none"><span class="chip-text">아니요</span></label>
+        <label class="chip"><input type="radio" name="violation" value="yes"><span class="chip-text">네</span></label>
+        <label class="chip"><input type="radio" name="violation" value="unknown" checked><span class="chip-text">아직 모름</span></label>
+      </div>
+      <p class="hint">건축물대장은 정부24(gov.kr)에서 무료로 볼 수 있어요.</p>
+    </div>
+
+    <div class="field tri-question" id="otherHouseholdField" role="radiogroup" aria-labelledby="lbl-other">
+      <span class="field-label" id="lbl-other">계약할 집(호실)에 다른 세대가 전입해 있나요?</span>
+      <div class="chip-grid cols-3">
+        <label class="chip"><input type="radio" name="otherHousehold" value="none"><span class="chip-text">없음</span></label>
+        <label class="chip"><input type="radio" name="otherHousehold" value="yes"><span class="chip-text">있음</span></label>
+        <label class="chip"><input type="radio" name="otherHousehold" value="unknown" checked><span class="chip-text">아직 모름</span></label>
+      </div>
+      <p class="hint">전입세대확인서(주민센터·정부24)로 확인해요. 다른 세대 전입이 있으면 이중계약(전세사기)을 의심하세요. HUG는 아파트·빌라·오피스텔에서 이 항목을 깐깐하게 봐요.</p>
+    </div>
+
+    <div class="field tri-question" id="houseDepositField" hidden>
+      <label class="field-label" for="seniorDeposits">다른 세대 보증금 합계 <small>(만원) — 나보다 순위가 앞선 세입자</small></label>
+      <div class="input-wrap">
+        <input id="seniorDeposits" name="seniorDeposits" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="없으면 비워 두세요" aria-describedby="seniorDepositsReadout">
+        <span class="unit" aria-hidden="true">만원</span>
+      </div>
+      <div class="quick-row" role="group" aria-label="다른 세대 보증금 빠른 금액 입력">
+        <button type="button" class="qbtn" data-quick-target="seniorDeposits" data-quick-add="10000">+1억</button>
+        <button type="button" class="qbtn" data-quick-target="seniorDeposits" data-quick-add="5000">+5천만</button>
+        <button type="button" class="qbtn" data-quick-target="seniorDeposits" data-quick-add="1000">+1천만</button>
+        <button type="button" class="qbtn qreset" data-quick-target="seniorDeposits" data-quick-add="">초기화</button>
+      </div>
+      <span class="readout muted" id="seniorDepositsReadout">단독·다가구는 건물 전체가 한 임대인 소유라 다른 세대 보증금도 함께 계산해요.</span>
+      <p class="hint">임대인 또는 공인중개사에게 '타전세계약체결내역'을 요청해 확인하세요. 이 금액이 크면 HUG 가입이 막힐 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="cta-row">
+    <button class="btn btn-primary btn-big" id="btnDiagnose" type="button">진단 결과 보기 ↓</button>
+    <button class="btn btn-ghost" id="btnReset1" type="button">금액 입력 비우기</button>
+  </div>
+
+  <section id="result1" aria-live="polite" aria-label="보증금 안전 진단 결과"></section>
+</section>
+
+<!-- ===================== PANEL 2 ===================== -->
+<section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+  <div class="step-head">
+    <span class="step-badge">2단계 · 계약서 특약 점검</span>
+    <h2>계약서 특약, 위험한 문구가 숨어 있지 않은지 봐요</h2>
+    <p class="lead">계약서 '특약사항'을 복사해서 그대로 붙여넣어 보세요. 비슷한 위험 문구를 찾아 이유와 고치는 방법을 알려드려요. 서명하기 전에 <b>꼭 넣어야 할 특약 7가지</b>도 한 번에 복사할 수 있어요.</p>
+  </div>
+
+  <div class="card">
+    <h3>위험한 특약 문구 찾기</h3>
+    <p class="card-desc">계약서의 특약사항 글자를 아래 칸에 붙여넣으세요. (Ctrl+V 또는 길게 눌러 붙여넣기)</p>
+    <label class="sr-only" for="clauseText">계약서 특약사항 붙여넣는 칸</label>
+    <textarea id="clauseText" placeholder="예) 임차인은 임대인의 동의 없이 전입신고를 할 수 없다. 임차인은 계약갱신요구권을 포기한다. ..."></textarea>
+
+    <div class="examples" aria-label="자주 있는 위험 문구 예시">
+      <span class="mini-label">예시 문구를 눌러서 넣어 보기 ↓</span>
+      <button class="ex-btn" type="button" data-example="0">전입신고 불가</button>
+      <button class="ex-btn" type="button" data-example="1">갱신요구권 포기</button>
+      <button class="ex-btn" type="button" data-example="2">1년 계약 강제</button>
+      <button class="ex-btn" type="button" data-example="3">5% 초과 인상</button>
+      <button class="ex-btn" type="button" data-example="4">다음 세입자 조건부 반환</button>
+      <button class="ex-btn" type="button" data-example="5">원상복구 전부 임차인</button>
+      <button class="ex-btn" type="button" data-example="6">반환채권 양도 금지</button>
+      <button class="ex-btn" type="button" data-example="7">관리비 나중에 별도</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnCheckClause" type="button">위험 특약 점검하기</button>
+      <button class="btn btn-ghost" id="btnClearClause" type="button">지우기</button>
+    </div>
+
+    <div id="clauseResults" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="requiredClauses">
+    <h3>꼭 넣어야 할 필수 특약 7종</h3>
+    <p class="card-desc">계약서 특약사항에 아래 문구를 그대로 넣으세요. <b>[복사하기]</b>를 누르면 글자가 복사돼요. 회색 <b>○○</b> 부분은 계약할 때 실제 금액·이율로 채우세요.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnCopyAll" type="button">7종 전체 한 번에 복사</button>
+    </div>
+    <ol id="clauseList"></ol>
+    <p class="fine">법무부 주택임대차 표준계약서(2023-10-06 개정)의 특약사항과 HUG 전세반환보증 가입 요건을 참고해 정리한 참고 문구입니다. 집주인과 협의해 넣으세요.</p>
+  </div>
+</section>
+
+<!-- ===================== PANEL 3 ===================== -->
+<section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+  <div class="step-head">
+    <span class="step-badge">3단계 · 일정 D-day 체크</span>
+    <h2>날짜만 넣으면, 꼭 챙겨야 할 일을 순서대로 알려드려요</h2>
+    <p class="lead">계약일·잔금일·만기일을 넣어 보세요. 임대차 신고 기한, 전입신고·확정일자, HUG 보증 신청 마감, 갱신요구권 행사 기간을 자동으로 계산해 드려요.</p>
+  </div>
+
+  <div class="card">
+    <h3>계약 날짜 3가지</h3>
+    <div class="field">
+      <label class="field-label" for="dContract">계약일 <small>(계약서에 도장 찍은 날)</small></label>
+      <input type="date" id="dContract" name="dContract">
+    </div>
+    <div class="field">
+      <label class="field-label" for="dBalance">잔금일 <small>(열쇠 받는 날 = 이사·입주일)</small></label>
+      <input type="date" id="dBalance" name="dBalance">
+    </div>
+    <div class="field">
+      <label class="field-label" for="dEnd">만기일 <small>(계약이 끝나는 날)</small></label>
+      <input type="date" id="dEnd" name="dEnd">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="btnClearDates" type="button">날짜 지우기</button>
+    </div>
+    <p class="hint">임대차 신고 대상인지는 1단계에서 입력한 보증금·월세로 자동 판단해요. 날짜는 이 기기의 오늘 날짜를 기준으로 'D-며칠'을 계산합니다.</p>
+  </div>
+
+  <div id="timeline" aria-live="polite" aria-label="날짜별 할 일"></div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="fixedNotice">
+  <div class="fn-inner">
+    <p class="fn-privacy">🔒 여기에 적은 금액과 계약 내용은 이 화면 안에서만 계산돼요. 어디에도 저장·전송되지 않아요.</p>
+    <p class="fn-legal">입력하신 금액과 계약 내용은 서버로 전송되거나 저장되지 않으며, 이 화면 안에서만 계산됩니다. 법률 자문이 아닌 참고용 체크리스트이며, 실제 가능 여부는 HUG 안심전세 앱·등기부등본·전문가로 확인하세요. (기준일 2026-12-18)</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =========================================================
+     helpers
+  ========================================================= */
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  /* ---------- 숫자·금액 ---------- */
+  function parseDigits(str){
+    var d = String(str == null ? '' : str).replace(/[^0-9]/g, '');
+    if (!d) return 0;
+    var n = Number(d);
+    return Math.min(n, 9999999); /* 만원 단위 기준 약 10조 원 상한 */
+  }
+  function manToWon(man){ return man * 10000; }
+  function fmtWon(won){
+    if (!isFinite(won)) return '-';
+    var sign = won < 0 ? '-' : '';
+    var man = Math.round(Math.abs(won) / 10000);
+    if (man === 0) return sign + '0원';
+    var eok = Math.floor(man / 10000);
+    var rest = man % 10000;
+    var out = '';
+    if (eok) out += eok.toLocaleString('ko-KR') + '억';
+    if (rest) out += (out ? ' ' : '') + rest.toLocaleString('ko-KR') + '만';
+    return sign + out + ' 원';
+  }
+  function fmtPct(x, d){ return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
+  function radioVal(name){
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function setRadio(name, value){
+    var el = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
+    if (el) el.checked = true;
+  }
+
+  /* ---------- 날짜 ---------- */
+  var DAY_NAMES = ['일','월','화','수','목','금','토'];
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function todayDate(){ return startOfDay(new Date()); }
+  function parseDateInput(v){
+    if (!v) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addMonths(d, n){
+    var y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(day, last));
+  }
+  function diffDays(a, b){
+    var utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    var utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((utcB - utcA) / 86400000);
+  }
+  function fmtDate(d){
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAY_NAMES[d.getDay()] + ')';
+  }
+  function fmtDateShort(d){
+    return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+  }
+  function ddayBadge(target, t){
+    var n = diffDays(t, target);
+    if (n === 0) return {cls:'today', text:'오늘'};
+    if (n > 0) return {cls: n <= 7 ? 'soon' : 'future', text:'D-' + n};
+    return {cls:'past', text:'D+' + (-n) + ' 지남'};
+  }
+
+  /* =========================================================
+     toast
+  ========================================================= */
+  var toastTimer = null;
+  function showToast(msg){
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+
+  /* =========================================================
+     tabs
+  ========================================================= */
+  var tabs = $$('.tab');
+  function switchTab(n, focusTab){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-tab') === String(n);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.classList.toggle('active', on);
+      t.tabIndex = on ? 0 : -1;
+      if (on && focusTab) t.focus();
+    });
+    $$('.panel').forEach(function(p){ p.hidden = (p.id !== 'panel-' + n); });
+    var panel = document.getElementById('panel-' + n);
+    var tabsEl = $('.tabs');
+    if (panel && !panel.hidden){
+      var top = panel.getBoundingClientRect().top + window.pageYOffset - (tabsEl ? tabsEl.offsetHeight : 0) - 10;
+      window.scrollTo(0, Math.max(0, top));
+    }
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ switchTab(t.getAttribute('data-tab'), false); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        switchTab(tabs[next].getAttribute('data-tab'), true);
+      }
+    });
+  });
+
+  /* =========================================================
+     state
+  ========================================================= */
+  function readState(){
+    var houseType = radioVal('houseType') || 'apartment';
+    var region = radioVal('region') || 'metro';
+    var priceMode = radioVal('priceMode') || 'market';
+    var deposit = manToWon(parseDigits($('#deposit').value));
+    var monthly = manToWon(parseDigits($('#monthly').value));
+    var price = manToWon(parseDigits($('#price').value));
+    var seniorDebt = manToWon(parseDigits($('#seniorDebt').value));
+    var seniorDeposits = houseType === 'house' ? manToWon(parseDigits($('#seniorDeposits').value)) : 0;
+    var rightsIssue = radioVal('rightsIssue') || 'unknown';
+    var violationRaw = radioVal('violation') || 'unknown';
+    var otherRaw = radioVal('otherHousehold') || 'unknown';
+    return {
+      houseType: houseType,
+      region: region,
+      priceMode: priceMode,
+      deposit: deposit,
+      monthly: monthly,
+      price: price,
+      seniorDebt: seniorDebt,
+      seniorDeposits: seniorDeposits,
+      rightsIssue: rightsIssue,
+      violation: houseType === 'apartment' ? 'none' : violationRaw,
+      otherHousehold: houseType === 'house' ? 'none' : otherRaw,
+      dContract: parseDateInput($('#dContract').value),
+      dBalance: parseDateInput($('#dBalance').value),
+      dEnd: parseDateInput($('#dEnd').value),
+      clauseText: $('#clauseText').value
+    };
+  }
+
+  /* =========================================================
+     panel 1 dynamic fields & readouts
+  ========================================================= */
+  var HOUSE_HINTS = {
+    apartment: '아파트는 시세(KB부동산·네이버부동산 등)로 계산해요. HUG 기준에서 아파트는 위반건축물 항목을 따로 보지 않아요.',
+    villa: '빌라·연립·다세대는 시세를 모르면 공시가격을 넣어 보세요. HUG는 공시가격×140%를 주택가격으로 봐요.',
+    officetel: '오피스텔은 계약서·설명서에 \'주거용\' 표기가 있는 주거용 오피스텔만 HUG 보증 대상이에요. 건축물대장 용도를 확인하세요.',
+    house: '단독·다가구는 건물 전체가 한 임대인 소유라 다른 세대 보증금까지 합쳐 계산해요. (전세보증 사전심사 대상에서는 빠져요)'
+  };
+
+  function updateDynamicFields(){
+    var houseType = radioVal('houseType') || 'apartment';
+    var priceMode = radioVal('priceMode') || 'market';
+
+    $('#houseHint').textContent = HOUSE_HINTS[houseType] || '';
+    $('#violationField').hidden = (houseType === 'apartment');
+    $('#otherHouseholdField').hidden = (houseType === 'house');
+    $('#houseDepositField').hidden = (houseType !== 'house');
+
+    var lbl = $('#priceFieldLabel');
+    if (lbl) lbl.innerHTML = (priceMode === 'official')
+      ? '공시가격 <small>(만원)</small>'
+      : '시세 <small>(만원)</small>';
+    var priceInput = $('#price');
+    if (priceInput) priceInput.placeholder = (priceMode === 'official') ? '예: 20000' : '예: 30000';
+  }
+
+  function readoutSet(id, text, muted){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('muted', !!muted);
+  }
+
+  function updateReadouts(){
+    var s = readState();
+    if (s.deposit > 0) readoutSet('depositReadout', '= ' + fmtWon(s.deposit), false);
+    else readoutSet('depositReadout', '2억 5,000만 원이면 25000이라고 적으세요.', true);
+
+    if (s.monthly > 0) readoutSet('monthlyReadout', '= 월 ' + fmtWon(s.monthly) + ' (1년이면 ' + fmtWon(s.monthly * 12) + ')', false);
+    else readoutSet('monthlyReadout', '월세가 있으면 월세도 함께 계산해요. (예: 월 50만 원 → 50)', true);
+
+    if (s.price > 0){
+      if (s.priceMode === 'official'){
+        readoutSet('priceReadout', '= 공시가격 ' + fmtWon(s.price) + ' → HUG 주택가격 ' + fmtWon(Math.round(s.price * 1.4)) + ' (×140%)', false);
+      } else {
+        readoutSet('priceReadout', '= 시세 ' + fmtWon(s.price), false);
+      }
+    } else {
+      readoutSet('priceReadout', s.priceMode === 'official'
+        ? '공시가격을 적으면 HUG가 ×140% 한 금액을 주택가격으로 봐요.'
+        : '시세를 모르면 공시가격으로 바꿔 적으세요. HUG는 공시가격×140%를 주택가격으로 봐요.', true);
+    }
+
+    if (s.seniorDebt > 0) readoutSet('seniorDebtReadout', '= 선순위 채권최고액 ' + fmtWon(s.seniorDebt) + ' (전세가율엔 안 들어가고, 위험비율·HUG 판정에 들어가요)', false);
+    else readoutSet('seniorDebtReadout', '나보다 먼저 돈을 받는 순위(선순위)의 담보 대출이에요. 등기부등본 을구(담보권)에 적힌 \'채권최고액\'을 모두 더한 금액. 없으면 비워 두세요.', true);
+
+    if (s.seniorDeposits > 0) readoutSet('seniorDepositsReadout', '= 다른 세대 보증금 ' + fmtWon(s.seniorDeposits), false);
+    else readoutSet('seniorDepositsReadout', '단독·다가구는 건물 전체가 한 임대인 소유라 다른 세대 보증금도 함께 계산해요.', true);
+  }
+
+  /* =========================================================
+     panel 2: clause detection
+  ========================================================= */
+  var CLAUSE_EXAMPLES = [
+    {label:'전입신고 불가', text:'임차인은 임대인의 동의 없이 전입신고를 할 수 없으며, 전입신고로 인한 손해는 임차인이 부담한다.'},
+    {label:'갱신요구권 포기', text:'임차인은 계약갱신요구권을 행사하지 않기로 한다.'},
+    {label:'1년 계약 강제', text:'계약기간은 1년으로 하며, 만료 후 재계약 여부는 임대인이 정한다.'},
+    {label:'5% 초과 인상', text:'임대료는 계약 갱신 시 매년 10%씩 인상한다.'},
+    {label:'다음 세입자 조건부 반환', text:'보증금은 다음 세입자가 결정되어 입주하는 날 반환한다.'},
+    {label:'원상복구 전부 임차인', text:'퇴거 시 도배·장판·청소 등 원상복구 비용은 전부 임차인이 부담한다.'},
+    {label:'반환채권 양도 금지', text:'임차인은 보증금 반환채권을 제3자에게 양도하거나 담보로 제공할 수 없다.'},
+    {label:'관리비 나중에 별도', text:'관리비는 사정에 따라 추후 별도 부과한다.'}
+  ];
+
+  var CLAUSE_RULES = [
+    {
+      id:'no-movein', level:'high', badge:'위험 특약', tag:'효력 없을 수 있음',
+      title:'전입신고·확정일자를 못 하게 하는 특약',
+      regexes:[
+        /전입\s*신고[^.]{0,30}?(?:불가|불허|하지\s*않|하지\s*않기로|금지|포기|못\s*하|할\s*수\s*없|할수\s*없)/,
+        /전입\s*신고[^.]{0,30}?(?:손해|책임|비용)[^.]{0,20}?(?:임차인|세입자|부담)/,
+        /(?:전입\s*신고|확정\s*일자)[^.]{0,20}?(?:포기|하지\s*않기로|불필요|면제)/
+      ],
+      why:'전입신고를 못 하면 대항력(집이 팔려도 세입자가 지킬 수 있는 권리)과 우선변제권(보증금을 먼저 받을 권리)을 잃어 아주 위험합니다.',
+      action:'이 문구를 지워 달라고 하세요. 전입신고·확정일자는 세입자의 법적 권리라서, 이를 포기하게 하는 약정은 세입자에게 불리해 효력이 없을 수 있습니다(주택임대차보호법 제10조).'
+    },
+    {
+      id:'no-renewal', level:'high', badge:'위험 특약', tag:'효력 없을 수 있음',
+      title:'계약갱신요구권 포기 특약',
+      regexes:[
+        /(?:갱신\s*요구\s*권?|계약\s*갱신\s*요구\s*권?|재계약\s*요구\s*권?)[^.]{0,20}?(?:포기|행사하지\s*않|행사\s*하지\s*않|행사\s*않|불가|없다|못\s*하)/,
+        /(?:재계약|갱신)[^.]{0,15}?(?:거절|하지\s*않)[^.]{0,20}?(?:임차인|세입자)[^.]{0,10}?(?:이의|요구|권리)[^.]{0,10}?(?:없|포기)/
+      ],
+      why:'갱신요구권은 세입자가 한 번(2년) 더 살게 해 달라고 요구할 수 있는 법이 정한 권리입니다(주택임대차보호법 제6조의3). 미리 포기하게 하는 약정은 세입자에게 불리해 효력이 없을 수 있습니다.',
+      action:'삭제를 요청하세요. 만료 6~2개월 전에 \'갱신요구\'를 꼭 하시고, 3단계 일정에서 날짜를 확인하세요.'
+    },
+    {
+      id:'term-under-2y', level:'high', badge:'위험 특약', tag:'효력 없을 수 있음',
+      title:'2년 미만으로 기간을 정하는 특약',
+      regexes:[
+        /(?:계약\s*기간|임대차\s*기간|거주\s*기간)[^.]{0,30}?(?:1\s*년|일\s*년|한\s*년|6\s*개월|육\s*개월)/,
+        /(?:2\s*년\s*미만|1\s*년\s*미만|일\s*년\s*미만)/,
+        /(?:1\s*년|일\s*년|한\s*년)\s*(?:으로\s*한다|로\s*한다|만\s*거주|만\s*살|거주한다)/
+      ],
+      why:'주택임대차보호법은 기간을 정하지 않거나 2년 미만으로 정한 임대차는 2년으로 봅니다(제4조). 다만 세입자가 2년을 주장할 수 있는 것이니, 처음부터 2년 계약서를 쓰는 것이 분쟁이 없습니다.',
+      action:'계약서 기간을 2년으로 고쳐 달라고 하세요. 1년 계약으로 서명했더라도 세입자는 2년을 주장할 수 있습니다.'
+    },
+    {
+      id:'rent-up-over-5', level:'high', badge:'위험 특약', tag:'효력 없을 수 있음',
+      title:'5%를 넘게 임대료를 올리는 특약',
+      test:function(text){
+        var m = /5\s*%\s*(?:를\s*)?(?:초과|넘는|넘게|이상)[^.]{0,15}?(?:증액|인상)/.exec(text);
+        if (m) return {index:m.index, len:m[0].length};
+        m = /(?:증액|인상)[^.]{0,15}?5\s*%\s*(?:초과|넘는|넘게)/.exec(text);
+        if (m) return {index:m.index, len:m[0].length};
+        var re = /([0-9]{1,2}(?:\.[0-9]+)?)\s*(?:%|퍼센트|프로)/g;
+        var mm;
+        while ((mm = re.exec(text))){
+          var num = parseFloat(mm[1]);
+          if (num > 5){
+            var ctx = text.slice(Math.max(0, mm.index - 25), mm.index + mm[0].length + 15);
+            if (/(?:인상|증액|올리|올려|상승|인상률|올린다)/.test(ctx)) return {index:mm.index, len:mm[0].length};
+          }
+        }
+        return null;
+      },
+      why:'임대료를 올릴 수 있는 한도는 1년에 5%입니다(주택임대차보호법 제7조). 5%를 넘게 미리 정해 두는 약정은 세입자에게 불리해 효력이 없을 수 있습니다. 한 번 올리면 1년 안에 또 올릴 수 없습니다.',
+      action:'\'5% 이내\'로 고치세요. 1년에 5%를 넘는 인상은 동의하지 않아도 됩니다.'
+    },
+    {
+      id:'conditional-return', level:'high', badge:'위험 특약', tag:'불리한 특약',
+      title:'다음 세입자가 들어와야 보증금을 돌려주는 특약',
+      regexes:[
+        /(?:다음|새|후임|차기|신규)\s*(?:세입자|임차인)[^.]{0,30}?(?:들어오|구해|계약|입주|정해|결정|나가)[^.]{0,25}?(?:반환|반납|돌려|지급)/,
+        /보증금[^.]{0,30}?(?:다음|새|후임|차기)\s*(?:세입자|임차인)[^.]{0,20}?(?:반환|반납|돌려|지급)/,
+        /(?:다음|새)\s*(?:세입자|임차인)[^.]{0,15}?(?:결정|계약|입주)[^.]{0,20}?(?:보증금|반환)/
+      ],
+      why:'보증금은 계약이 끝나는 날 집주인이 돌려주어야 합니다. \'다음 세입자가 들어와야 돌려준다\'는 조건을 붙이면, 집이 바로 안 나갈 때 보증금을 오래 못 받을 수 있습니다.',
+      action:'이 문구를 지우고, \'만기일에 보증금 전액을 반환한다\'는 7번 특약(반환일·지연이자)을 넣으세요.'
+    },
+    {
+      id:'return-delay', level:'mid', badge:'주의 특약', tag:'불리할 수 있음',
+      title:'만기 뒤로 보증금 반환을 미루는 특약',
+      regexes:[
+        /(?:만기|만료|종료)[^.]{0,15}?(?:후|이후|지나|경과)[^.]{0,20}?(?:반환|반납|지급)/,
+        /(?:보증금|전세금)[^.]{0,20}?(?:반환|반납)[^.]{0,15}?(?:1\s*개월|한\s*달|2\s*개월|두\s*달|3\s*개월|일주일|2\s*주|30일|60일)[^.]{0,10}?(?:후|이후|이내)/
+      ],
+      why:'만기 뒤로 반환 시기를 늦추는 특약은 보증금을 제때 못 받을 위험을 키웁니다.',
+      action:'반환일을 \'만기일(또는 퇴거일) 당일\'로 바꾸고, 늦어질 때 지연이자를 받는 문구를 넣으세요(필수 특약 7번).'
+    },
+    {
+      id:'restore-all', level:'high', badge:'위험 특약', tag:'불리한 특약',
+      title:'원상복구·수리를 전부 세입자에게 부담시키는 특약',
+      regexes:[
+        /원상\s*복구[^.]{0,30}?(?:임차인|세입자)[^.]{0,20}?(?:부담|책임|비용|한다|하여야)/,
+        /(?:원상\s*복구|수선|보수|도배|장판|청소)[^.]{0,25}?(?:전부|모두|일체|전액)[^.]{0,15}?(?:임차인|세입자)/,
+        /(?:도배|장판|페인트|청소)[^.]{0,20}?(?:임차인|세입자)[^.]{0,10}?(?:부담|책임|비용)/,
+        /(?:통상의?\s*마모|자연\s*마모|마모|변색)[^.]{0,12}?(?:제외하지|미제외|포함|인정하지)/,
+        /원상\s*복구[^.]{0,25}?(?:입주\s*(?:당시|시)|원래|최초)\s*(?:상태|대로)/
+      ],
+      why:'물건을 보통 쓰면서 생기는 마모·변색까지 세입자에게 모두 고치라고 하면, 나중에 보증금에서 큰 돈을 공제당할 수 있습니다.',
+      action:'\'통상의 사용에 따른 마모·변색은 제외한다\'는 문구(필수 특약 5번)를 넣으세요.'
+    },
+    {
+      id:'no-early-exit', level:'high', badge:'위험 특약', tag:'효력 없을 수 있음',
+      title:'중도해지·묵시적 갱신 후 해지를 막는 특약',
+      regexes:[
+        /(?:묵시적?\s*갱신|계약\s*만료\s*후\s*계속)[^.]{0,30}?(?:중도\s*해지|해지|중도\s*퇴거)[^.]{0,15}?(?:불가|할\s*수\s*없|하지\s*못|금지|못\s*하)/,
+        /임차인[^.]{0,20}?(?:중도\s*해지|중도\s*퇴거|계약\s*해제)[^.]{0,15}?(?:할\s*수\s*없|불가|금지|하지\s*못|못\s*하)/,
+        /(?:중도\s*해지|중도\s*퇴거)[^.]{0,15}?(?:불가|금지|할\s*수\s*없|하지\s*못)/
+      ],
+      why:'묵시적 갱신으로 계속 사는 경우에도 세입자는 언제든지 해지 통보(3개월 전)를 할 수 있습니다(주택임대차보호법 제6조의2). 임차인의 해지까지 막는 약정은 효력이 없을 수 있고, 분쟁 소지가 큽니다.',
+      action:'문구를 빼 달라고 하세요. 중도에 나가야 하면 \'새 세입자를 구해 주는 조건으로 보증금을 돌려받는다\'는 식으로 협의하세요.'
+    },
+    {
+      id:'landlord-exempt', level:'mid', badge:'주의 특약', tag:'주의',
+      title:'집주인의 수리·하자 책임을 면제하는 특약',
+      regexes:[
+        /(?:임대인|집주인)[^.]{0,20}?(?:책임|보증)[^.]{0,10}?(?:지지\s*않|지지\s*아니|면제|면함|없다|없음)/,
+        /(?:하자|누수|수선|보수|고장)[^.]{0,20}?(?:임차인|세입자)[^.]{0,15}?(?:전부|모두|일체)?\s*(?:책임|부담)/,
+        /임대인은\s*(?:어떤|어떠한|일체의?)?\s*(?:책임|의무)를?\s*지지\s*않/
+      ],
+      why:'집의 구조·설비 때문에 생긴 고장은 원칙적으로 집주인이 고쳐야 합니다(민법 제623조). 모든 책임을 면제하는 문구는 나중에 큰 분쟁의 원인이 됩니다.',
+      action:'삭제하고, 입주 전 하자 수리(필수 특약 4번) 문구를 넣으세요.'
+    },
+    {
+      id:'transfer-ban', level:'high', badge:'위험 특약', tag:'HUG 가입 막힘',
+      title:'보증금 반환채권 양도·담보 금지 특약',
+      regexes:[
+        /(?:반환\s*채권|보증금\s*반환\s*채권|전세\s*보증금\s*반환\s*채권|채권)[^.]{0,25}?(?:양도|담보\s*제공|질권|담보로)[^.]{0,20}?(?:금지|불가|하지\s*않|할\s*수\s*없|제한|않기로)/,
+        /(?:양도|담보\s*제공|질권\s*설정)[^.]{0,15}?(?:금지|불가)[^.]{0,15}?(?:채권|보증금)/
+      ],
+      why:'HUG 전세반환보증은 \'보증금 반환채권에 대한 담보 제공·양도를 금지하는 특약이 없을 것\'을 가입 조건으로 봅니다. 이 특약이 있으면 HUG 보증에 들기 어렵습니다.',
+      action:'삭제를 요청하세요. HUG는 보증금 반환채권을 공사로 넘기는 방식(채권양도)이라 집주인 동의 없이도 가입할 수 있습니다.'
+    },
+    {
+      id:'loan-ban', level:'mid', badge:'주의 특약', tag:'주의',
+      title:'전세자금대출을 막는 특약',
+      regexes:[
+        /전세\s*(?:자금\s*)?대출[^.]{0,25}?(?:금지|불가|받지\s*않|받을\s*수\s*없|받지\s*못|동의하지\s*않|하지\s*않)/
+      ],
+      why:'전세자금대출을 받지 않는 것이 조건이면, 나중에 대출이 필요할 때 계약에 문제가 생길 수 있습니다.',
+      action:'대출을 받을 가능성이 있다면 이 문구를 빼 달라고 하세요.'
+    },
+    {
+      id:'mgmt-fee', level:'mid', badge:'주의 특약', tag:'주의',
+      title:'관리비를 나중에 따로 매기는 특약',
+      regexes:[
+        /(?:관리비|공과금|수선\s*충당금)[^.]{0,25}?(?:별도|추후|협의|미정|사정에\s*따라|변동|포함되지|실비|고지\s*후|임대인이\s*정)/,
+        /관리비[^.]{0,20}?(?:금액|항목)[^.]{0,10}?(?:정하지|명시하지|없)/
+      ],
+      why:'관리비 항목과 금액을 계약서에 적지 않으면, 나중에 예상하지 못한 돈을 더 내야 할 수 있습니다.',
+      action:'관리비 항목·금액을 구체적으로 적고, \'적힌 것 외에는 부과하지 않는다\'는 문구(필수 특약 6번)를 넣으세요.'
+    },
+    {
+      id:'early-exit-penalty', level:'mid', badge:'주의 특약', tag:'주의',
+      title:'중도해지 위약금·보증금 몰수 특약',
+      regexes:[
+        /(?:중도\s*(?:해지|퇴거|퇴실|해약))[^.]{0,25}?(?:위약금|몰수|반환하지\s*않|돌려주지\s*않|배상)/,
+        /(?:계약금|보증금)[^.]{0,15}?(?:몰수|반환하지\s*않|돌려주지\s*않)/,
+        /(?:위약금|손해배상금)[^.]{0,20}?(?:보증금|계약금)[^.]{0,15}?[0-9]+\s*%/
+      ],
+      why:'계약금·보증금 몰수나 큰 위약금 조항은 나중에 사정이 생겨 중도에 나가야 할 때 부담이 큽니다. 양쪽이 합의한 위약금은 인정될 수 있습니다.',
+      action:'\'새 세입자가 들어오면 보증금을 돌려준다\'로 완화하거나 위약금 비율을 낮춰 달라고 하세요.'
+    }
+  ];
+
+  var REQUIRED_CHECKS = [
+    {no:1, name:'잔금 다음 날까지 권리변동 금지', re:/권리\s*변동[^.]{0,25}?(?:금지|하지\s*않)|(?:근저당|담보)[^.]{0,25}?설정[^.]{0,20}?(?:금지|하지\s*않)/},
+    {no:2, name:'미고지 선순위·체납세금이 나오면 계약 해제', re:/(?:선순위|국세|지방세)[^.]{0,60}?(?:해제|알려|고지)/},
+    {no:3, name:'전세보증보험(HUG 등) 가입 협조', re:/(?:보증\s*보험|전세\s*보증|보증금\s*반환\s*보증|HUG)[^.]{0,180}?협조/},
+    {no:4, name:'입주 전 하자 고쳐서 넘겨주기', re:/입주\s*일?\s*전[^.]{0,60}?(?:하자|수리|누수|곰팡이)/},
+    {no:5, name:'원상복구는 통상 마모 빼고', re:/(?:통상|보통|자연)[^.]{0,12}?(?:마모|사용)[^.]{0,80}?제외/},
+    {no:6, name:'관리비는 항목·금액을 미리 적기', re:/(?:관리비|일반관리비)[^.]{0,80}?(?:원|항목|금액)/},
+    {no:7, name:'만기 반환일과 지연이자 정하기', re:/(?:지연\s*이자|지연이율|지연손해금)|(?:만기|종료|끝나는\s*날)[^.]{0,30}?반환[^.]{0,20}?(?:이자|%)/}
+  ];
+
+  /* 7종 필수 특약 원문 */
+  var REQUIRED_CLAUSES = [
+    {
+      no:1,
+      title:'잔금 다음 날까지 권리변동 금지',
+      when:'잔금을 치르기 전에 집주인이 근저당을 새로 잡는 것을 막아요.',
+      text:'임대인은 이 계약을 체결한 날부터 잔금 지급일 다음 날까지 이 주택에 관하여 소유권 이전, 근저당권·전세권 등 담보권 설정, 가압류·가처분 등 일체의 권리변동을 일으키는 행위를 하지 않는다. 임대인이 이를 위반한 경우 임차인은 이 계약을 해제할 수 있으며, 임대인은 이미 받은 금액 전액을 반환하고 그로 인한 손해를 배상한다.'
+    },
+    {
+      no:2,
+      title:'숨긴 선순위·체납세금이 나오면 계약 해제',
+      when:'집주인이 말하지 않은 선순위 임대차·근저당·국세·지방세 체납이 있으면 계약을 취소하고 돈을 돌려받을 수 있어요.',
+      text:'임대인은 이 계약을 체결할 때 임차인에게 선순위 임대차계약(전세권 포함) 및 국세·지방세 체납 사실을 모두 알려 준다. 잔금 지급일 이후에 임대인이 알리지 않은 선순위 임대차, 근저당권, 국세·지방세 체납, 압류·가압류 등이 확인된 경우 임차인은 이 계약을 해제할 수 있으며, 임대인은 계약금과 받은 금액 전액을 반환하고 그로 인한 손해를 배상한다.'
+    },
+    {
+      no:3,
+      title:'전세보증보험(HUG 등) 가입 협조',
+      when:'집주인이 서류 제공·정보 제공을 거절해 보증보험에 못 드는 일을 막아요.',
+      text:'임대인은 임차인이 전세보증금반환보증(HUG·HF·SGI 서울보증 등) 가입을 신청하는 경우 계약서 사본 제공, 임대인 정보 제공, 전입신고·확정일자 협조 등 필요한 모든 협조를 한다. 임대인이 정당한 사유 없이 협조하지 않아 임차인이 보증에 가입할 수 없게 된 경우 임차인은 이 계약을 해제할 수 있으며, 임대인은 받은 금액 전액을 반환한다.'
+    },
+    {
+      no:4,
+      title:'입주 전 하자 고쳐서 넘겨주기',
+      when:'입주 전에 누수·곰팡이·보일러 고장 등을 고치게 해요.',
+      text:'임대인은 입주일 전까지 주택의 누수, 곰팡이, 벽체 균열, 보일러·배관·전기·수도 설비의 하자 및 파손을 모두 수리하여 임차인에게 인도한다. 입주일부터 30일 이내에 발견된 하자가 임대인의 책임으로 생긴 것인 경우 임대인은 이를 무상으로 수리한다.'
+    },
+    {
+      no:5,
+      title:'원상복구는 \'통상 마모\' 빼고',
+      when:'보통 살면서 생긴 벽지 변색·못자국까지 보증금에서 빼가지 않게 해요.',
+      text:'임차인은 계약이 끝날 때 주택을 원상으로 돌려주되, 임차인의 책임 없이 통상의 사용으로 생긴 마모·변색·벽면의 못자국 등 경미한 흔적은 원상복구의 범위에서 제외한다.'
+    },
+    {
+      no:6,
+      title:'관리비는 항목·금액을 미리 적기',
+      when:'나중에 관리비를 마음대로 더 매기지 못하게 해요. (회색 ○○은 실제 금액·항목으로 채우세요)',
+      text:'관리비는 다음과 같이 정한다. 일반관리비 ○○원, 청소비 ○○원, 수선충당금 ○○원, 기타 ○○원. 전기·수도·가스·난방비는 실제 사용량에 따라 부과한다. 임대인은 위에 적은 항목과 금액 외의 비용을 임차인에게 부과하지 않는다.'
+    },
+    {
+      no:7,
+      title:'만기 반환일과 지연이자 정하기',
+      when:'만기에 보증금을 못 돌려받을 때 이자까지 받을 수 있게 해요. (○○은 연 이율로 채우세요. 예: 6)',
+      text:'임대인은 임대차계약 기간이 끝나는 날(임차인이 그 전에 퇴거한 경우에는 퇴거한 날)에 임차인에게 보증금 전액을 반환한다. 임대인이 반환을 늦춘 경우 늦춘 날수만큼 연 ○○%의 지연이자를 보증금에 더하여 함께 지급한다.'
+    }
+  ];
+
+  function findClauseInText(text, rule){
+    var t = text.replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    if (typeof rule.test === 'function'){
+      var r = rule.test(t);
+      return r ? {snippet: makeSnippet(t, r.index, r.len)} : null;
+    }
+    for (var i = 0; i < rule.regexes.length; i++){
+      var m = rule.regexes[i].exec(t);
+      if (m) return {snippet: makeSnippet(t, m.index, m[0].length)};
+    }
+    return null;
+  }
+
+  function makeSnippet(text, idx, len){
+    var start = text.lastIndexOf('.', idx) + 1;
+    var end = text.indexOf('.', idx + len);
+    if (end === -1) end = text.length; else end += 1;
+    var s = text.slice(start, end).trim();
+    if (!s) s = text.slice(Math.max(0, idx - 20), Math.min(text.length, idx + len + 20)).trim();
+    if (s.length > 96){
+      var rel = Math.max(0, idx - start);
+      var from = Math.max(0, rel - 34);
+      s = (from > 0 ? '…' : '') + s.slice(from, from + 96) + (from + 96 < s.length ? '…' : '');
+    }
+    return s;
+  }
+
+  function detectClauses(text){
+    var found = [];
+    CLAUSE_RULES.forEach(function(rule){
+      var hit = findClauseInText(text, rule);
+      if (hit) found.push({id: rule.id, level: rule.level, badge: rule.badge, tag: rule.tag, title: rule.title, why: rule.why, action: rule.action, snippet: hit.snippet, order: CLAUSE_RULES.indexOf(rule)});
+    });
+    found.sort(function(a, b){ return (a.level === b.level ? 0 : (a.level === 'high' ? -1 : 1)) || (a.order - b.order); });
+    return found;
+  }
+
+  function renderClauseResults(showSummary){
+    var box = $('#clauseResults');
+    if (!box) return;
+    var text = $('#clauseText').value;
+    if (!text.trim()){
+      if (showSummary){
+        box.innerHTML = '<div class="clause-summary cs-empty">점검할 특약 문구가 없어요. 계약서의 특약사항을 붙여넣거나 위의 예시 버튼을 눌러 보세요.</div>';
+      } else {
+        box.innerHTML = '';
+      }
+      return;
+    }
+    var found = detectClauses(text);
+    var normalized = text.replace(/\s+/g, ' ').trim();
+    var highs = found.filter(function(f){ return f.level === 'high'; });
+    var mids = found.filter(function(f){ return f.level === 'mid'; });
+
+    var html = '';
+    if (!found.length){
+      html += '<div class="clause-summary cs-ok">붙여넣은 특약에서 흔히 쓰이는 위험 문구는 찾지 못했어요. 아래 \'필수 특약 7종\'이 빠져 있지 않은지도 꼭 확인하세요.</div>';
+    } else {
+      html += '<div class="clause-summary ' + (highs.length ? 'cs-bad' : 'cs-warn') + '">' +
+        (highs.length ? '⚠️ 계약 전에 꼭 고치거나 지워야 할 위험 특약이 있어요.' : '조심해서 봐야 할 특약이 있어요.') +
+        '<div class="cs-counts">' +
+          (highs.length ? '<span class="cs-count">위험 ' + highs.length + '건</span>' : '') +
+          (mids.length ? '<span class="cs-count">주의 ' + mids.length + '건</span>' : '') +
+        '</div></div>';
+    }
+
+    found.forEach(function(f){
+      html += '<article class="issue issue-' + f.level + '">' +
+        '<div class="issue-head">' +
+          '<span class="badge badge-' + f.level + '">' + esc(f.badge) + '</span>' +
+          '<span class="badge-tag">' + esc(f.tag) + '</span>' +
+          '<h4>' + esc(f.title) + '</h4>' +
+        '</div>' +
+        '<blockquote class="quote">「' + esc(f.snippet) + '」</blockquote>' +
+        '<p class="why"><b>왜 문제인가요?</b> ' + esc(f.why) + '</p>' +
+        '<p class="act"><b>이렇게 하세요</b> ' + esc(f.action) + '</p>' +
+      '</article>';
+    });
+
+    /* 빠진 필수 특약 힌트 */
+    var present = REQUIRED_CHECKS.map(function(c){ return {no:c.no, name:c.name, ok: c.re.test(normalized)}; });
+    var foundCount = present.filter(function(p){ return p.ok; }).length;
+    html += '<div class="missing-box"><h4>빠진 필수 특약 확인 — 7종 중 ' + foundCount + '종이 보여요</h4><ul class="missing-list">' +
+      present.map(function(p){
+        return '<li><span class="mk ' + (p.ok ? 'mk-found' : 'mk-miss') + '">' + (p.ok ? '✓' : '–') + '</span><span>' +
+          p.no + '. ' + esc(p.name) + (p.ok ? ' <span class="tag tag-green">보임</span>' : ' <span class="tag tag-amber">안 보임</span>') + '</span></li>';
+      }).join('') +
+      '</ul><p class="fine">붙여넣은 글에서 단어로 찾은 결과라서, 표현이 다르면 \'안 보임\'으로 나올 수 있어요.</p></div>';
+
+    html += '<p class="fine">이 점검은 자주 쓰이는 위험 문구를 단어로 찾아 주는 참고 도구예요. 모든 특약을 판단하지는 못하니, 최종 확인은 공인중개사·법무사·변호사 등 전문가와 하세요.</p>';
+    box.innerHTML = html;
+  }
+
+  function renderRequiredClauses(){
+    var ol = $('#clauseList');
+    if (!ol) return;
+    ol.innerHTML = REQUIRED_CLAUSES.map(function(c){
+      return '<li class="clause-card">' +
+        '<div class="clause-head"><span class="clause-no">' + c.no + '</span><h4>' + esc(c.title) + '</h4></div>' +
+        '<p class="clause-when">' + esc(c.when) + '</p>' +
+        '<p class="clause-text" data-clause-text="' + c.no + '">' + esc(c.text) + '</p>' +
+        '<button type="button" class="btn btn-copy" data-copy-clause="' + c.no + '">📋 이 문구 복사하기</button>' +
+      '</li>';
+    }).join('');
+  }
+
+  function copyToClipboard(text){
+    if (navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function handleCopy(btn, text, okMsg){
+    var original = btn.getAttribute('data-orig-label') || btn.textContent;
+    btn.setAttribute('data-orig-label', original);
+    copyToClipboard(text).then(function(ok){
+      if (ok){
+        btn.classList.add('copied');
+        btn.textContent = '✓ 복사됐어요! 계약서에 붙여넣으세요';
+        showToast(okMsg || '복사했어요. 계약서에 붙여넣으세요.');
+        setTimeout(function(){
+          btn.classList.remove('copied');
+          btn.textContent = original;
+        }, 2200);
+      } else {
+        showToast('자동 복사가 안 됐어요. 문구를 길게 눌러 직접 복사해 주세요.');
+      }
+    });
+  }
+
+  /* =========================================================
+     panel 1 result rendering
+  ========================================================= */
+  function trafficHtml(){
+    return '<div class="traffic" aria-hidden="true"><span class="lamp lamp-red"></span><span class="lamp lamp-amber"></span><span class="lamp lamp-green"></span></div>';
+  }
+
+  function ratioBand(r){
+    if (r > 0.9) return {cls:'red', label:'매우 위험 구간'};
+    if (r > 0.8) return {cls:'red', label:'위험 구간'};
+    if (r > 0.7) return {cls:'amber', label:'주의 구간'};
+    return {cls:'green', label:'안전 구간'};
+  }
+  function riskBand(r){
+    if (r > 1.0) return {cls:'red', label:'100% 초과 · 위험'};
+    if (r >= 0.8) return {cls:'amber', label:'80% 이상 · 주의'};
+    return {cls:'green', label:'80% 미만 · 안전'};
+  }
+  function triWord(v){ return v === 'none' ? '없음' : (v === 'yes' ? '있음' : '아직 확인 안 함'); }
+  function triStatus(v){ return v === 'none' ? 'pass' : (v === 'yes' ? 'fail' : 'unknown'); }
+
+  function buildHugRules(s, hp, ctx){
+    var rules = [];
+    var regionName = s.region === 'metro' ? '수도권' : '비수도권';
+    var limitName = s.region === 'metro' ? '7억 원' : '5억 원';
+    var houseValue = hp * 0.9;
+    var base90 = hp * 0.9;
+    var base60 = houseValue * 0.6;
+    var base80 = houseValue * 0.8;
+
+    /* 1) 환산보증금 한도 */
+    var okLimit = ctx.converted <= ctx.limit + 1;
+    rules.push({
+      id:'limit',
+      status: okLimit ? 'pass' : 'fail',
+      name:'환산보증금(월세를 전세로 바꿔 더한 금액) ≤ ' + regionName + ' 한도 (' + limitName + ' 이하)',
+      calc:'환산보증금 ' + fmtWon(ctx.converted) + (okLimit ? ' ≤ ' : ' > ') + '한도 ' + fmtWon(ctx.limit),
+      extra: s.monthly > 0
+        ? '보증금 ' + fmtWon(s.deposit) + ' + 월세 환산 ' + fmtWon(s.monthly * 12 / 0.065) + ' (월세 ' + fmtWon(s.monthly) + ' × 12 ÷ 6.5%)'
+        : '월세가 없어 보증금이 그대로 환산보증금이에요.',
+      passNote: okLimit ? ('통과 — 여유 ' + fmtWon(ctx.limit - ctx.converted)) : '',
+      failNote: okLimit ? '' : ('한도를 ' + fmtWon(ctx.converted - ctx.limit) + ' 넘어요.'),
+      blockShort: regionName + ' 환산보증금 한도(' + limitName + ')를 넘어요',
+      unknownShort: ''
+    });
+
+    /* 2) 90% 룰 */
+    var ok90 = ctx.sum90 <= base90 + 1;
+    rules.push({
+      id:'cap90',
+      status: ok90 ? 'pass' : 'fail',
+      name:'보증금 + 선순위채권 ≤ 주택가격 × 90%',
+      calc:'보증금 ' + fmtWon(s.deposit) + ' + 선순위 ' + fmtWon(s.seniorDebt) + ' = ' + fmtWon(ctx.sum90) + (ok90 ? ' ≤ ' : ' > ') + '한도 ' + fmtWon(base90),
+      extra: s.priceMode === 'official'
+        ? '공시가격 ' + fmtWon(s.price) + ' × 140% = 주택가격 ' + fmtWon(hp) + ' → 공시가격 기준 126% 룰: ' + fmtWon(s.price * 1.26) + ' 이내'
+        : '주택가격은 입력하신 시세 ' + fmtWon(hp) + '를 기준으로 했어요.',
+      passNote: ok90 ? ('통과 — 한도까지 ' + fmtWon(base90 - ctx.sum90) + ' 남아요') : '',
+      failNote: ok90 ? '' : ('보증한도를 ' + fmtWon(ctx.sum90 - base90) + ' 넘어요.'),
+      blockShort: '보증금+선순위가 주택가격의 90%를 넘어요',
+      unknownShort: ''
+    });
+
+    /* 3) 선순위 60% */
+    var ok60 = s.seniorDebt <= base60 + 1;
+    rules.push({
+      id:'senior60',
+      status: ok60 ? 'pass' : 'fail',
+      name:'선순위채권 ≤ 주택가액(주택가격×90%)의 60%',
+      calc:'선순위채권 ' + fmtWon(s.seniorDebt) + (ok60 ? ' ≤ ' : ' > ') + '기준 ' + fmtWon(base60) + ' (주택가액 ' + fmtWon(houseValue) + '의 60%)',
+      extra: s.houseType === 'house' ? '단독·다가구도 근저당 같은 선순위채권만 보면 이 60% 기준을 함께 봐요.' : '',
+      passNote: ok60 ? '통과' : '',
+      failNote: ok60 ? '' : ('기준을 ' + fmtWon(s.seniorDebt - base60) + ' 넘어요.'),
+      blockShort: '선순위채권이 주택가액의 60%를 넘어요',
+      unknownShort: ''
+    });
+
+    /* 3-2) 단독·다가구 80% */
+    if (s.houseType === 'house'){
+      var sum80 = s.seniorDebt + s.seniorDeposits;
+      var ok80 = sum80 <= base80 + 1;
+      rules.push({
+        id:'senior80',
+        status: ok80 ? 'pass' : 'fail',
+        name:'선순위채권 + 다른 세대 보증금 ≤ 주택가액의 80%',
+        calc:'선순위 ' + fmtWon(s.seniorDebt) + ' + 다른 세대 보증금 ' + fmtWon(s.seniorDeposits) + ' = ' + fmtWon(sum80) + (ok80 ? ' ≤ ' : ' > ') + '기준 ' + fmtWon(base80),
+        extra:'다른 세대 보증금은 임대인·공인중개사가 확인해 주는 \'타전세계약체결내역\'으로 봐요.',
+        passNote: ok80 ? '통과' : '',
+        failNote: ok80 ? '' : ('기준을 ' + fmtWon(sum80 - base80) + ' 넘어요.'),
+        blockShort: '선순위채권+다른 세대 보증금이 주택가액의 80%를 넘어요',
+        unknownShort: ''
+      });
+    }
+
+    /* 4) 권리침해 */
+    rules.push({
+      id:'rights',
+      status: triStatus(s.rightsIssue),
+      name:'등기부 갑구에 권리침해(경매·압류·가압류·가등기)가 없을 것',
+      calc:'등기부등본 갑구: ' + triWord(s.rightsIssue),
+      extra:'등기부등본 갑구(소유권)에서 확인해요.',
+      passNote:'통과',
+      failNote:'권리침해가 하나라도 있으면 HUG 보증에 들 수 없어요.',
+      blockShort:'등기부 갑구에 권리침해(경매·압류 등)가 있어요',
+      unknownShort:'등기부 갑구를 아직 확인하지 않았어요'
+    });
+
+    /* 5) 위반건축물 */
+    if (s.houseType === 'apartment'){
+      rules.push({
+        id:'violation', status:'info',
+        name:'위반건축물 아님 (아파트 제외)',
+        calc:'아파트는 HUG가 이 항목을 따로 보지 않아요.',
+        extra:'', passNote:'', failNote:'', blockShort:'', unknownShort:''
+      });
+    } else {
+      rules.push({
+        id:'violation',
+        status: triStatus(s.violation),
+        name:'건축물대장에 위반건축물로 표시되어 있지 않을 것',
+        calc:'건축물대장: ' + (s.violation === 'none' ? '위반건축물 아님' : (s.violation === 'yes' ? '위반건축물 맞음' : '아직 확인 안 함')),
+        extra:'정부24에서 건축물대장을 무료로 볼 수 있어요.',
+        passNote:'통과',
+        failNote:'위반건축물은 HUG 보증에 들 수 없어요.',
+        blockShort:'위반건축물이에요',
+        unknownShort:'건축물대장을 아직 확인하지 않았어요'
+      });
+    }
+
+    /* 6) 타세대 전입 */
+    if (s.houseType === 'house'){
+      rules.push({
+        id:'otherHousehold', status:'info',
+        name:'다른 세대 전입 (단독·다가구는 제외)',
+        calc:'단독·다가구는 다른 세대가 함께 살아도 보증이 가능해요. 대신 다른 세대 보증금을 합쳐서 계산해요.',
+        extra:'', passNote:'', failNote:'', blockShort:'', unknownShort:''
+      });
+    } else {
+      rules.push({
+        id:'otherHousehold',
+        status: triStatus(s.otherHousehold),
+        name:'전입세대확인서에 다른 세대 전입이 없을 것',
+        calc:'계약할 집(호실) 다른 세대 전입: ' + triWord(s.otherHousehold),
+        extra:'전입세대확인서(주민센터·정부24)에서 확인해요.',
+        passNote:'통과',
+        failNote:'다른 세대 전입이 있으면 이중계약 위험이 있고, HUG 보증도 거절돼요.',
+        blockShort:'다른 세대가 전입해 있어요(이중계약 위험)',
+        unknownShort:'전입세대확인서를 아직 확인하지 않았어요'
+      });
+    }
+
+    /* 7) 계약기간 1년 이상 */
+    var termStart = s.dBalance || s.dContract;
+    if (termStart && s.dEnd && s.dEnd > termStart){
+      var okTerm = addDays(s.dEnd, 1) >= addMonths(termStart, 12);
+      var days = diffDays(termStart, s.dEnd) + 1;
+      var months = Math.round(days / 30.44);
+      rules.push({
+        id:'term',
+        status: okTerm ? 'pass' : 'fail',
+        name:'전세계약기간이 1년 이상일 것',
+        calc:'계약기간 ' + fmtDateShort(termStart) + ' ~ ' + fmtDateShort(s.dEnd) + ' (약 ' + months + '개월)',
+        extra:'3단계에서 입력한 잔금일·만기일로 계산했어요.',
+        passNote:'통과',
+        failNote:'계약기간이 1년이 안 돼요. HUG는 1년 이상 계약만 가입돼요.',
+        blockShort:'계약기간이 1년 미만이에요',
+        unknownShort:''
+      });
+    } else {
+      rules.push({
+        id:'term', status:'info',
+        name:'전세계약기간이 1년 이상일 것',
+        calc:'3단계에서 잔금일·만기일을 입력하면 확인해 드려요.',
+        extra:'', passNote:'', failNote:'', blockShort:'', unknownShort:''
+      });
+    }
+
+    /* 8) 반환채권 양도·담보 금지 특약 */
+    if (ctx.clauseText){
+      rules.push({
+        id:'transferBan',
+        status: ctx.transferBanFound ? 'fail' : 'pass',
+        name:'보증금 반환채권 양도·담보 금지 특약이 없을 것',
+        calc: ctx.transferBanFound ? '2단계에 붙여넣은 특약에서 금지 문구가 발견됐어요.' : '붙여넣은 특약에서 금지 문구가 보이지 않아요.',
+        extra:'',
+        passNote:'통과',
+        failNote:'보증금 반환채권 양도·담보를 금지하는 특약이 있으면 HUG 보증 가입 요건에 어긋나요.',
+        blockShort:'보증금 반환채권 양도·담보 금지 특약이 있어요',
+        unknownShort:''
+      });
+    } else {
+      rules.push({
+        id:'transferBan', status:'info',
+        name:'보증금 반환채권 양도·담보 금지 특약이 없을 것',
+        calc:'2단계에 계약서 특약을 붙여넣으면 자동으로 확인해 드려요.',
+        extra:'', passNote:'', failNote:'', blockShort:'', unknownShort:''
+      });
+    }
+    return rules;
+  }
+
+  function ruleRowHtml(r){
+    var ic = r.status === 'pass' ? '✓' : (r.status === 'fail' ? '✕' : (r.status === 'unknown' ? '!' : '–'));
+    var note = '';
+    if (r.status === 'pass') note = '✓ ' + (r.passNote || '통과');
+    else if (r.status === 'fail') note = '✕ 막힘 — ' + r.failNote;
+    else if (r.status === 'unknown') note = '! 확인 필요 — ' + (r.unknownShort || r.unknownNote || '');
+    return '<li class="rule-' + r.status + '">' +
+      '<span class="rule-ic" aria-hidden="true">' + ic + '</span>' +
+      '<div class="rule-body">' +
+        '<div class="rule-name">' + esc(r.name) + '</div>' +
+        '<div class="rule-calc">' + esc(r.calc) + '</div>' +
+        (r.extra ? '<div class="rule-extra">' + esc(r.extra) + '</div>' : '') +
+        (note ? '<div class="rule-note">' + esc(note) + '</div>' : '') +
+      '</div></li>';
+  }
+
+  function renderResult1(){
+    var box = $('#result1');
+    if (!box) return;
+    var s = readState();
+
+    if (s.deposit <= 0 || s.price <= 0){
+      var need = [];
+      if (s.deposit <= 0) need.push('보증금');
+      if (s.price <= 0) need.push(s.priceMode === 'official' ? '공시가격' : '시세');
+      var needTxt = need.length === 2
+        ? need[0] + '과 ' + need[1] + '를'
+        : need[0] + (need[0] === '시세' ? '를' : '을');
+      box.innerHTML =
+        '<div class="sig-card sig-pending">' +
+          '<div class="sig-top">' + trafficHtml() + '<span class="sig-tag">보증금 안전 진단 결과</span></div>' +
+          '<div class="sig-main">' +
+            '<span class="sig-icon" aria-hidden="true">✎</span>' +
+            '<div class="sig-text"><div class="signal-label">입력 전</div>' +
+            '<div class="signal-sub">' + esc(needTxt) + ' 입력하시면 바로 결과가 나와요.</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<p class="fine center">금액은 <b>만원</b> 단위로 적어 주세요. 예: 2억 5,000만 원 → 25000</p>';
+      return;
+    }
+
+    var hp = s.priceMode === 'official' ? Math.round(s.price * 1.4) : s.price;
+    var seniorTotal = s.seniorDebt + s.seniorDeposits;
+    var ratio = s.deposit / hp;
+    var riskRatio = (s.deposit + seniorTotal) / hp;
+    var stress10 = (s.deposit + seniorTotal) / (hp * 0.9);
+    var stress20 = (s.deposit + seniorTotal) / (hp * 0.8);
+    var converted = s.deposit + s.monthly * 12 / 0.065;
+    var limit = s.region === 'metro' ? 700000000 : 500000000;
+    var regionName = s.region === 'metro' ? '수도권' : '비수도권';
+    var houseValue = hp * 0.9;
+    var sum90 = s.deposit + s.seniorDebt;
+    var base90 = hp * 0.9;
+
+    var clauseText = (s.clauseText || '').trim();
+    var clauseDetected = clauseText ? detectClauses(clauseText) : [];
+    var transferBanFound = clauseDetected.some(function(d){ return d.id === 'transfer-ban'; });
+
+    var ctx = { converted: converted, limit: limit, sum90: sum90, clauseText: clauseText, transferBanFound: transferBanFound };
+    var rules = buildHugRules(s, hp, ctx);
+    var fails = rules.filter(function(r){ return r.status === 'fail'; });
+    var unknowns = rules.filter(function(r){ return r.status === 'unknown'; });
+
+    var hug;
+    if (fails.length) hug = {level:'bad', label:'가입 어려움', lead:'HUG 전세반환보증에 가입하기 어려워요. 막히는 이유는 아래와 같아요.'};
+    else if (unknowns.length) hug = {level:'warn', label:'확인 필요', lead:'아직 확인하지 않은 항목이 있어요. 확인 후 다시 계산해 주세요.'};
+    else hug = {level:'ok', label:'규칙상 가능', lead:'입력한 내용 기준으로는 HUG 전세반환보증 가입 요건을 충족해 보여요. 최종 결과는 HUG 심사로 정해져요.'};
+
+    /* ---------- issues (traffic light) ---------- */
+    var issues = [];
+    function addIssue(level, text, action){ issues.push({level:level, text:text, action:action}); }
+
+    /* red */
+    if (s.rightsIssue === 'yes') addIssue('red', '등기부 갑구에 경매·압류·가압류·가등기 같은 권리침해가 있어요.', '이 집은 계약하지 마세요. 이미 계약했다면 전문가(법률구조공단 132, 24시간)와 상의하세요.');
+    if (s.houseType !== 'apartment' && s.violation === 'yes') addIssue('red', '건축물대장에 위반건축물로 되어 있어요.', '위반건축물은 HUG 보증이 안 돼요. 시정되지 않았다면 다른 집을 알아보세요.');
+    if (s.houseType !== 'house' && s.otherHousehold === 'yes') addIssue('red', '계약할 집(호실)에 다른 세대가 전입해 있어요.', '이중계약(전세사기) 위험이 커요. 전입세대확인서를 다시 확인하고, 해결되지 않으면 계약하지 마세요.');
+    if (transferBanFound) addIssue('red', '보증금 반환채권 양도·담보 금지 특약이 있어 HUG 가입이 어려워요.', '2단계에서 이 특약을 지우고 필수 특약 7종을 넣으세요.');
+    if (!(sum90 <= base90 + 1)) addIssue('red', '보증금과 선순위채권을 더하면 주택가격의 90%(' + fmtWon(base90) + ')를 ' + fmtWon(sum90 - base90) + ' 넘어요. HUG 보증한도를 넘었어요.', '선순위 근저당을 줄이거나 보증금을 낮춰 달라고 협의하세요.');
+    if (s.seniorDebt > houseValue * 0.6 + 1) addIssue('red', '선순위 근저당(채권최고액)이 주택가액의 60% 기준(' + fmtWon(houseValue * 0.6) + ')을 넘어요.', '집주인에게 근저당 말소·감액을 요청하거나 보증금을 낮춰 협의하세요.');
+    if (s.houseType === 'house' && (s.seniorDebt + s.seniorDeposits) > houseValue * 0.8 + 1) addIssue('red', '선순위 근저당 + 다른 세대 보증금이 주택가액의 80% 기준(' + fmtWon(houseValue * 0.8) + ')을 넘어요.', '임대인에게 다른 세대 보증금 내역(타전세계약체결내역)을 요청하고, 금액이 높으면 계약을 다시 생각하세요.');
+    if (ratio > 0.9) addIssue('red', '전세가율이 ' + fmtPct(ratio) + '예요. 시세의 90%를 넘는 매우 위험 구간이에요.', '보증금을 낮추거나 시세가 더 나오는 집으로 다시 협의하세요. 시세는 KB부동산·네이버부동산에서 직접 확인하세요.');
+    else if (ratio > 0.8) addIssue('red', '전세가율이 ' + fmtPct(ratio) + '예요. 시세의 80%를 넘는 위험 구간이에요.', '보증금을 낮추거나 시세가 더 나오는 집으로 다시 협의하세요. 시세는 KB부동산·네이버부동산에서 직접 확인하세요.');
+    if (riskRatio > 1.0) addIssue('red', '보증금과 선순위를 더하면 시세의 ' + fmtPct(riskRatio) + '예요. 100%를 넘어 경매로 넘어가면 손실이 날 수 있어요.', '선순위 근저당을 줄이거나 보증금을 낮춰 달라고 하세요.');
+
+    /* amber */
+    if (s.rightsIssue === 'unknown') addIssue('amber', '등기부등본 갑구(권리침해)를 아직 확인하지 않았어요.', '인터넷등기소(1,000원)에서 등기부등본을 떼어 갑구의 경매·압류·가등기를 확인한 뒤 \'없음\'을 골라 주세요.');
+    if (s.houseType !== 'apartment' && s.violation === 'unknown') addIssue('amber', '건축물대장을 아직 확인하지 않았어요.', '정부24(gov.kr)에서 건축물대장을 떼어 \'위반건축물\' 표시를 확인하세요(무료).');
+    if (s.houseType !== 'house' && s.otherHousehold === 'unknown') addIssue('amber', '전입세대확인서를 아직 확인하지 않았어요.', '주민센터·정부24에서 전입세대확인서를 떼어 다른 세대 전입이 없는지 확인하세요.');
+    if (ratio > 0.7 && ratio <= 0.8) addIssue('amber', '전세가율이 ' + fmtPct(ratio) + '로 주의 구간(70~80%)이에요.', '보증금을 조금 낮추거나 시세를 다시 확인해 보세요. 70% 이하가 안전 구간이에요.');
+    if (riskRatio > 0.8 && riskRatio <= 1.0) addIssue('amber', '보증금+선순위 합계가 시세의 ' + fmtPct(riskRatio) + '예요. 80%를 넘어 주의가 필요해요.', '시세가 조금만 내려도 손실 위험이 커져요. 선순위 근저당이 맞는지 등기부등본을 다시 확인하세요.');
+    if (!(converted <= limit + 1)) addIssue('amber', '환산보증금 ' + fmtWon(converted) + '이 ' + regionName + ' HUG 한도(' + fmtWon(limit) + ')를 넘어 보증에 가입할 수 없어요.', '보증 없이 계약하거나, 보증금·월세를 낮춰 다시 협의하세요.');
+    var termFail = rules.filter(function(r){ return r.id === 'term' && r.status === 'fail'; })[0];
+    if (termFail) addIssue('amber', '계약기간이 1년 미만이에요.', 'HUG 보증은 계약기간 1년 이상만 가입돼요. 2년 계약으로 고쳐 달라고 하세요.');
+    if (stress20 >= 1.0 && !issues.some(function(i){ return i.level === 'red'; })) addIssue('amber', '시세가 20%만 내려가도 보증금+선순위가 시세를 넘어요(' + fmtPct(stress20) + ').', '집값이 내려갈 위험까지 생각해 보고, 보증금을 낮추세요.');
+
+    var redCount = issues.filter(function(i){ return i.level === 'red'; }).length;
+    var lvl = redCount ? 'red' : (issues.length ? 'amber' : 'green');
+    var sigTexts = {
+      red: {label:'위험', sub:'이대로 계약하면 보증금을 잃을 수 있어요. 아래 원인과 할 일을 먼저 확인하세요.'},
+      amber: {label:'주의', sub:'조금 위험한 부분이 있어요. 아래 할 일을 확인하세요.'},
+      green: {label:'안전', sub:'입력한 내용대로면 큰 위험 신호가 없어요. 계약서 특약과 일정까지 꼭 챙기세요.'}
+    };
+    var st = sigTexts[lvl];
+
+    /* ---------- 3줄 요약 ---------- */
+    var rb = ratioBand(ratio);
+    var rkB = riskBand(riskRatio);
+    var ratioSentence = ratio > 0.9 ? '시세의 90%를 넘는 매우 위험 구간이에요.'
+      : ratio > 0.8 ? '시세의 80%를 넘는 위험 구간이에요.'
+      : ratio > 0.7 ? '시세의 70~80% 주의 구간이에요.'
+      : '시세의 70% 이하로 안전 구간이에요.';
+    var riskSentence = riskRatio > 1 ? '100%를 넘어 경매 시 손실이 날 수 있어요.'
+      : riskRatio >= 0.8 ? '80~100%로 주의가 필요해요.'
+      : '80% 미만으로 안전한 편이에요.';
+    var hugLine;
+    if (hug.level === 'bad'){
+      hugLine = '막힌 이유: ' + fails.slice(0, 2).map(function(f){ return f.blockShort; }).join(' / ') + (fails.length > 2 ? ' 외 ' + (fails.length - 2) + '가지' : '');
+    } else if (hug.level === 'warn'){
+      hugLine = '아직 확인하지 않은 항목: ' + unknowns.slice(0, 2).map(function(u){ return u.unknownShort; }).join(' / ') + (unknowns.length > 2 ? ' 외 ' + (unknowns.length - 2) + '가지' : '');
+    } else {
+      hugLine = '요건을 모두 갖춰 보여요 (최종 확인: HUG 안심전세 앱)';
+    }
+
+    var summaryHtml =
+      '<div class="box">' +
+        '<h3><span aria-hidden="true">📌</span> 3줄 요약</h3>' +
+        '<ol class="summary-list">' +
+          '<li><b>전세가율 ' + fmtPct(ratio) + '</b> — 보증금 ÷ 시세. ' + esc(ratioSentence) + '</li>' +
+          '<li><b>위험비율 ' + fmtPct(riskRatio) + '</b> — 보증금 + 선순위 합계 ÷ 시세. ' + esc(riskSentence) + '</li>' +
+          '<li><b>HUG 전세반환보증: ' + esc(hug.label) + '</b> — ' + esc(hugLine) + '</li>' +
+        '</ol>' +
+      '</div>';
+
+    /* ---------- 할 일 ---------- */
+    var todoItems = [];
+    issues.forEach(function(i){
+      if (i.level === 'red') todoItems.push({cls:'red', head:i.text, body:i.action});
+    });
+    issues.forEach(function(i){
+      if (i.level === 'amber') todoItems.push({cls:'amber', head:i.text, body:i.action});
+    });
+    /* 중복 문구 제거 */
+    var seen = {};
+    todoItems = todoItems.filter(function(t){
+      var k = t.head + '||' + t.body;
+      if (seen[k]) return false;
+      seen[k] = true; return true;
+    });
+    if (lvl !== 'red'){
+      todoItems.push({cls:'plain', head:'', body:'2단계에서 계약서 특약을 점검하고, 필수 특약 7종을 계약서에 꼭 넣으세요.'});
+    }
+    todoItems.push({cls:'plain', head:'', body:'3단계에서 계약일·잔금일·만기일을 넣고 해야 할 일과 날짜를 확인하세요.'});
+    if (hug.level !== 'bad'){
+      todoItems.push({cls:'plain', head:'', body:'잔금일 이후 전입신고·확정일자를 받고, HUG 보증은 계약기간의 1/2이 지나기 전에 신청하세요.'});
+    }
+    var todoHtml =
+      '<div class="box todo-box">' +
+        '<h3><span aria-hidden="true">✅</span> 이대로라면 할 일</h3>' +
+        '<ul class="todo-list">' +
+          todoItems.map(function(t){
+            return '<li class="' + t.cls + '">' + (t.head ? '<span class="todo-head">' + esc(t.head) + '</span>' : '') +
+              '<span class="todo-body">' + esc(t.body) + '</span></li>';
+          }).join('') +
+        '</ul>' +
+      '</div>';
+
+    /* ---------- 상세 카드 1: 전세가율 ---------- */
+    var markerLeft = Math.min(Math.max(ratio, 0), 1) * 100;
+    var ratioCard =
+      '<div class="card detail">' +
+        '<h3 class="detail-title">① 전세가율 <span class="chiplet">보증금 ÷ 시세</span></h3>' +
+        '<div class="big-number">' + fmtPct(ratio) + ' <span class="band band-' + rb.cls + '">' + rb.label + '</span></div>' +
+        '<div class="gauge" aria-hidden="true">' +
+          '<div class="gauge-track"><div class="gauge-marker" style="left:' + markerLeft + '%"></div></div>' +
+          '<div class="gauge-scale"><span style="left:0">0%</span><span style="left:70%">70%</span><span class="g80" style="left:80%">80%</span><span class="g90" style="left:90%">90%</span><span class="g100" style="left:100%">100%</span></div>' +
+        '</div>' +
+        '<p class="calc-line">보증금 <b>' + fmtWon(s.deposit) + '</b> ÷ ' + (s.priceMode === 'official' ? '주택가격(공시가격×140%)' : '시세') + ' <b>' + fmtWon(hp) + '</b> = <b>' + fmtPct(ratio) + '</b></p>' +
+        '<p class="fine">참고 구간: 70% 이하 안전 · 70~80% 주의 · 80~90% 위험 · 90% 초과 매우 위험. (통상 쓰는 참고 구간이며 법정 기준이 아닙니다)' +
+        (s.monthly > 0 ? ' 월세가 있는 경우, HUG는 월세를 환산보증금으로 합쳐서 봅니다(③ 참고).' : '') + '</p>' +
+      '</div>';
+
+    /* ---------- 상세 카드 2: 위험비율 ---------- */
+    var stress10Cls = stress10 > 1 ? 'tag-red' : (stress10 >= 0.8 ? 'tag-amber' : 'tag-green');
+    var stress10Txt = stress10 > 1 ? '100% 초과 · 손실 가능' : (stress10 >= 0.8 ? '주의' : '안전');
+    var stress20Cls = stress20 > 1 ? 'tag-red' : (stress20 >= 0.8 ? 'tag-amber' : 'tag-green');
+    var stress20Txt = stress20 > 1 ? '100% 초과 · 손실 가능' : (stress20 >= 0.8 ? '주의' : '안전');
+    var riskCard =
+      '<div class="card detail">' +
+        '<h3 class="detail-title">② 보증금 + 선순위 위험비율 <span class="chiplet">(보증금 + 선순위) ÷ 시세</span></h3>' +
+        '<div class="big-number">' + fmtPct(riskRatio) + ' <span class="band band-' + rkB.cls + '">' + rkB.label + '</span></div>' +
+        '<p class="calc-line">(보증금 <b>' + fmtWon(s.deposit) + '</b> + 선순위 채권최고액 <b>' + fmtWon(s.seniorDebt) + '</b>' +
+          (s.houseType === 'house' ? ' + 다른 세대 보증금 <b>' + fmtWon(s.seniorDeposits) + '</b>' : '') +
+          ') ÷ 시세 <b>' + fmtWon(hp) + '</b> = <b>' + fmtPct(riskRatio) + '</b></p>' +
+        '<div class="stress">' +
+          '<div class="stress-row">시세가 <b>10%</b> 내려가면 (' + fmtWon(hp * 0.9) + ') → 위험비율 <b>' + fmtPct(stress10) + '</b> <span class="tag ' + stress10Cls + '">' + stress10Txt + '</span></div>' +
+          '<div class="stress-row">시세가 <b>20%</b> 내려가면 (' + fmtWon(hp * 0.8) + ') → 위험비율 <b>' + fmtPct(stress20) + '</b> <span class="tag ' + stress20Cls + '">' + stress20Txt + '</span></div>' +
+        '</div>' +
+        '<p class="fine">100%가 넘으면 집이 경매로 넘어갔을 때 보증금 전액을 돌려받지 못할 수 있어요. (경매 배당은 선순위 채권부터 받습니다)</p>' +
+      '</div>';
+
+    /* ---------- 상세 카드 3: HUG ---------- */
+    var hugIc = hug.level === 'bad' ? '✕' : (hug.level === 'warn' ? '!' : '✓');
+    var hugVerdictClass = 'verdict-' + hug.level;
+    var monthlyConv = s.monthly * 12 / 0.065;
+
+    var stat3Label = s.priceMode === 'official' ? '126% 룰 기준 (공시가격 × 126%)' : '보증한도 (주택가격 × 90%)';
+    var stat3Value = fmtWon(s.priceMode === 'official' ? s.price * 1.26 : base90);
+    var hugCard =
+      '<div class="card detail">' +
+        '<h3 class="detail-title">③ HUG 전세반환보증 진단 <span class="chiplet">전세보증금반환보증</span></h3>' +
+        '<div class="verdict ' + hugVerdictClass + '"><span class="v-ic" aria-hidden="true">' + hugIc + '</span><span>' + esc(hug.label) + ' — ' + esc(hug.lead) + '</span></div>' +
+        '<div class="hug-stats">' +
+          '<div class="stat"><span class="stat-k">환산보증금</span><span class="stat-v">' + fmtWon(converted) + '</span></div>' +
+          '<div class="stat"><span class="stat-k">주택가격 (' + (s.priceMode === 'official' ? '공시가격 × 140%' : '시세') + ')</span><span class="stat-v">' + fmtWon(hp) + '</span></div>' +
+          '<div class="stat"><span class="stat-k">' + stat3Label + '</span><span class="stat-v">' + stat3Value + '</span></div>' +
+        '</div>' +
+        '<details class="hug-more">' +
+          '<summary>계산식 자세히 보기 (환산보증금·한도)</summary>' +
+          '<div class="calc-box">' +
+            '<div class="calc-row"><span>보증금</span><b>' + fmtWon(s.deposit) + '</b></div>' +
+            (s.monthly > 0 ? '<div class="calc-row"><span>월세 환산 (월세 ' + fmtWon(s.monthly) + ' × 12 ÷ 6.5%)</span><b>' + fmtWon(monthlyConv) + '</b></div>' : '') +
+            '<div class="calc-row total"><span>환산보증금(월세를 전세로 바꿔 더한 금액)</span><b>' + fmtWon(converted) + '</b></div>' +
+            '<div class="calc-row"><span>지역 한도 (' + regionName + ' ' + (s.region === 'metro' ? '7억 원' : '5억 원') + ' 이하)</span><b>' + (converted <= limit + 1 ? '통과 · 여유 ' + fmtWon(limit - converted) : '초과 · ' + fmtWon(converted - limit) + ' 많음') + '</b></div>' +
+            '<div class="calc-row"><span>주택가격 (' + (s.priceMode === 'official' ? '공시가격 × 140%' : '시세') + ')</span><b>' + fmtWon(hp) + '</b></div>' +
+            '<div class="calc-row"><span>' + (s.priceMode === 'official' ? '공시가격 기준 126% 룰 (' + fmtWon(s.price) + ' × 126%)' : '보증한도 (주택가격 × 90%)') + '</span><b>' + fmtWon(s.priceMode === 'official' ? s.price * 1.26 : base90) + '</b></div>' +
+          '</div>' +
+        '</details>' +
+        '<ul class="rule-list">' + rules.map(ruleRowHtml).join('') + '</ul>' +
+        '<p class="fine">기준: HUG 전세보증금반환보증(전세반환보증) 공개 가입 요건, 2026-12-18 확인. 실제 가입 가능 여부는 HUG 안심전세 앱·사전심사·HUG 콜센터(1566-9009)로 확인하세요. 보증료율은 연 0.097~0.211% 수준이에요.</p>' +
+      '</div>';
+
+    /* ---------- 상세 카드 4: 직접 확인 ---------- */
+    var manualCard =
+      '<div class="card detail">' +
+        '<h3 class="detail-title">④ HUG가 직접 심사하는 나머지 항목 — 계약 전에 직접 확인하세요</h3>' +
+        '<ul class="check-list">' +
+          '<li>잔금일에 <b>전입신고</b>와 <b>확정일자</b>를 받으세요.<small>보증 신청은 거주 + 전입신고 + 확정일자를 갖춘 뒤에 가능해요.</small></li>' +
+          '<li><b>공인중개사가 날인한 계약서</b>인지 확인하세요.</li>' +
+          '<li>등기부등본에서 <b>건물과 토지(대지권)가 모두 임대인 소유</b>인지 확인하세요.</li>' +
+          '<li><b>임대인이 보증금지 대상자</b>가 아닌지 안심전세 앱에서 조회하세요.<small>안심전세 앱 → 안심조회 → 안심임대인 조회 (임대인 동의 없이 가능, 2026-09-21부터)</small></li>' +
+          '<li><b>보증금 반환채권의 담보 제공·양도를 금지하는 특약</b>이 없는지 확인하세요.<small>2단계에 계약서 특약을 붙여넣으면 자동으로 확인해 드려요.</small></li>' +
+          '<li>주거용 오피스텔은 계약서·설명서에 <b>\'주거용\' 표기</b>가 있어야 해요.</li>' +
+          '<li>전세권이 설정되어 있다면 말소하거나 HUG로 이전해야 해요.</li>' +
+          '<li>질권설정·채권양도 통지된 전세대출이 아닌지 확인하세요.<small>HUG와 업무협약한 SGI 서울보증의 보증부 대출은 예외예요.</small></li>' +
+        '</ul>' +
+      '</div>';
+
+    /* ---------- 상세 카드 5: 제도 안내 ---------- */
+    var infoCard =
+      '<div class="card detail">' +
+        '<h3 class="detail-title">⑤ 2026년 12월 기준, 꼭 알아 둘 것</h3>' +
+        '<ul class="info-list">' +
+          '<li><b>전세보증 사전심사 (2026-10-30~):</b> 계약금 5% 이상 내고 임대차 신고를 마친 뒤 안심전세 앱에서 잔금 전에 가입 가능 여부를 미리 확인할 수 있어요. 대상은 아파트·주거용 오피스텔·연립·다세대이고, <b>단독·다가구는 제외</b>예요.</li>' +
+          '<li><b>보증 미반환 임대인 정보 공유 (2026-10-01~):</b> HUG·HF·SGI 서울보증 중 한 곳이라도 보증금을 대신 갚아준 임대인의 집은 보증 가입이 제한돼요. 안심전세 앱에서 임대인 동의 없이 조회할 수 있어요.</li>' +
+          '<li><b>전월세전환율 6.5% (2026-07-01~):</b> 월세가 있으면 환산보증금 = 보증금 + (월세×12 ÷ 6.5%)로 계산해요.</li>' +
+          '<li><b>전세사기 피해 최소보장제 (2026-11-13~):</b> 보증 없이 피해를 입어 경·공매 회수액이 보증금의 1/3이 안 되면 부족분을 LH에 신청할 수 있어요.</li>' +
+          '<li><b>HUG 보증료:</b> 보증금액 × 보증료율 × 계약기간/365. 보증료율은 보증금·주택유형·부채비율에 따라 연 0.097~0.211%예요. 고령자가구·신혼부부 등은 할인(40~60%)이 있어요.</li>' +
+        '</ul>' +
+        '<p class="fine">이 안내는 참고용이며 제도는 바뀔 수 있어요. 실제 가입 전 HUG(1566-9009) 또는 안심전세 앱에서 최신 기준을 확인하세요. (기준일 2026-12-18)</p>' +
+      '</div>';
+
+    var sigIcon = lvl === 'red' ? '⚠' : (lvl === 'amber' ? '!' : '✓');
+    box.innerHTML =
+      '<div class="sig-card sig-' + lvl + '">' +
+        '<div class="sig-top">' + trafficHtml() + '<span class="sig-tag">보증금 안전 진단 결과</span></div>' +
+        '<div class="sig-main">' +
+          '<span class="sig-icon" aria-hidden="true">' + sigIcon + '</span>' +
+          '<div class="sig-text"><div class="signal-label">' + st.label + '</div><div class="signal-sub">' + esc(st.sub) + '</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="two-col">' + summaryHtml + todoHtml + '</div>' +
+      ratioCard + riskCard + hugCard + manualCard + infoCard;
+  }
+
+  /* =========================================================
+     panel 3: timeline
+  ========================================================= */
+  function renderTimeline(){
+    var box = $('#timeline');
+    if (!box) return;
+    var s = readState();
+    var t = todayDate();
+    var items = [];
+    var dateWarning = '';
+
+    if (s.dContract && s.dBalance && diffDays(s.dContract, s.dBalance) < 0){
+      dateWarning = '잔금일이 계약일보다 빨라요. 날짜를 다시 확인해 주세요.';
+    }
+    if (s.dBalance && s.dEnd && diffDays(s.dBalance, s.dEnd) <= 0){
+      dateWarning = '만기일이 잔금일과 같거나 빨라요. 날짜를 다시 확인해 주세요.';
+    }
+
+    /* ① 주택임대차 신고 */
+    if (s.dContract){
+      var deadline = addDays(s.dContract, 30);
+      var amountsKnown = s.deposit > 0 || s.monthly > 0;
+      var isTarget = (s.deposit > 60000000 || s.monthly > 300000);
+      var badge = ddayBadge(deadline, t);
+      var reportLead, reportList;
+      if (!amountsKnown){
+        reportLead = '1단계에서 보증금·월세를 입력하면 신고 대상인지 알려드려요. (보증금 6,000만 원 초과 또는 월세 30만 원 초과면 신고 대상)';
+        reportList = [];
+        badge = {cls:'future', text:'대상 확인 필요'};
+      } else if (isTarget){
+        reportLead = '보증금 ' + fmtWon(s.deposit) + (s.monthly > 0 ? ' · 월세 ' + fmtWon(s.monthly) : '') + ' — <b>신고 대상이에요.</b> 임대인과 임차인 모두 신고할 의무가 있어요. (계약일 다음 날을 1일로 세어 30일째 되는 날까지)';
+        reportList = [
+          '<b>어디서:</b> 주택 소재지 동 주민센터 방문 또는 부동산거래관리시스템(rtms.molit.go.kr) 온라인',
+          '<b>뭐를:</b> 주택임대차계약 신고서 + 계약서. 계약서를 첨부하면 <b>확정일자도 함께</b> 받을 수 있어요.',
+          '<b>지역:</b> 수도권·광역시·도(군 지역 제외)가 대상이에요.' + (s.region === 'nonmetro' ? ' 주소지가 군 지역이면 신고 대상에서 빠질 수 있으니 확인하세요.' : ''),
+          '<b>과태료:</b> 미신고·지연신고 시 과태료(최대 30만 원, 거짓 신고 100만 원). 2025-06-01 이후 계약부터 부과돼요.'
+        ];
+        if (badge.cls === 'past') reportLead = '⚠️ <b>신고 기한이 지났어요.</b> ' + reportLead;
+      } else {
+        reportLead = '보증금 6,000만 원 이하이고 월세 30만 원 이하라서 <b>신고 의무 대상이 아니에요.</b> 그래도 확정일자는 꼭 받으세요.';
+        reportList = [
+          '<b>확정일자:</b> 주민센터·인터넷등기소에서 받을 수 있어요(보증금 우선변제권에 꼭 필요).'
+        ];
+        badge = {cls:'na', text:'대상 아님'};
+      }
+      items.push({
+        sort: deadline,
+        kind: 'contract',
+        dateText: fmtDate(deadline) + ' (계약일 +30일)',
+        badge: badge,
+        title: '① 주택임대차 신고 — 계약 체결일부터 30일 이내',
+        lead: reportLead,
+        list: reportList,
+        short: '주택임대차 신고 기한'
+      });
+    }
+
+    /* ② 잔금일 */
+    if (s.dBalance){
+      var bBadge = ddayBadge(s.dBalance, t);
+      items.push({
+        sort: s.dBalance,
+        kind: 'balance',
+        dateText: fmtDate(s.dBalance),
+        badge: bBadge,
+        title: '② 잔금일 — 등기부 재열람 · 전입신고 · 확정일자',
+        lead: '잔금을 치르는 날이에요. 이날 해야 할 일을 순서대로 하세요.',
+        list: [
+          '<b>아침에 등기부등본 다시 떼기:</b> 갑구의 소유자·권리침해(경매·압류·가등기)와 을구의 새 근저당이 계약 전과 같은지 확인하세요. 달라졌으면 잔금을 멈추세요.',
+          '<b>잔금은 계좌이체로:</b> 영수증·이체 내역을 꼭 저장해 두세요.',
+          '<b>전입신고:</b> 주민센터 또는 정부24. 잔금일 당일 신고하면 <b>' + fmtDate(addDays(s.dBalance, 1)) + ' 0시부터 대항력</b>(집주인이 바뀌어도 세입자가 권리를 지킬 수 있는 힘)이 생겨요. (14일 이내 의무)',
+          '<b>확정일자:</b> 주민센터·인터넷등기소에서 받으세요. (계약서에 ‘이날 계약했다’고 공식 확인을 받아 두는 것) 임대차 신고로 대신할 수 있어요. 대항력 + 보증금 우선변제권에 꼭 필요해요.',
+          '<b>HUG 전세반환보증 신청:</b> 전입신고·확정일자를 받은 뒤 바로 신청하세요.'
+        ],
+        short: '잔금일 (등기부 재열람·전입신고·확정일자)'
+      });
+    }
+
+    /* ③ HUG 보증 가입 기한 */
+    if (s.dBalance && s.dEnd && diffDays(s.dBalance, s.dEnd) > 0){
+      var totalDays = diffDays(s.dBalance, s.dEnd);
+      var halfPoint = addDays(s.dBalance, Math.floor(totalDays / 2));
+      var hugDeadline = addDays(halfPoint, -1);
+      var hBadge = ddayBadge(hugDeadline, t);
+      items.push({
+        sort: hugDeadline,
+        kind: 'hug',
+        dateText: fmtDate(hugDeadline) + '까지',
+        badge: hBadge,
+        title: '③ HUG 전세반환보증 신청 마감 — 계약기간의 1/2이 지나기 전',
+        lead: '잔금일(' + fmtDateShort(s.dBalance) + ')부터 만기일(' + fmtDateShort(s.dEnd) + ')까지 ' + totalDays + '일이에요. 절반 지점은 <b>' + fmtDate(halfPoint) + '</b>이므로, 늦어도 <b>' + fmtDate(hugDeadline) + '</b>까지 신청해야 해요.' + (hBadge.cls === 'past' ? ' ⚠️ <b>기한이 지났어요.</b> 늦게라도 HUG(1566-9009)에 문의하세요.' : ''),
+        list: [
+          '<b>신청 방법:</b> 안심전세 앱, HUG 지사·위탁은행(신한·국민·우리·하나·농협 등), 네이버부동산·카카오페이·토스',
+          '<b>먼저 준비:</b> 전입신고 + 확정일자 + 공인중개사 날인 계약서',
+          '<b>잔금 전 미리 확인(사전심사):</b> 2026-10-30부터 계약금 5% 이상 + 임대차 신고 후 안심전세 앱에서 잔금 전에 가입 가능 여부를 확인할 수 있어요. (아파트·주거용 오피스텔·연립·다세대, 단독·다가구 제외)',
+          '전입신고일이 잔금일보다 늦으면 그 날부터 다시 계산되지만, 여유 있게 잔금일 직후 신청하는 것이 가장 안전해요.'
+        ],
+        short: 'HUG 전세반환보증 신청 마감'
+      });
+    }
+
+    /* ④ 갱신요구권 행사 기간 */
+    if (s.dEnd){
+      var winStart = addMonths(s.dEnd, -6);
+      var winEnd = addMonths(s.dEnd, -2);
+      var rBadge;
+      if (t < winStart) rBadge = {cls:'future', text:'시작까지 D-' + diffDays(t, winStart)};
+      else if (t <= winEnd) rBadge = {cls:'today', text:'지금 행사 기간'};
+      else rBadge = {cls:'past', text:'행사 기간 지남'};
+      items.push({
+        sort: (t < winStart ? winStart : (t <= winEnd ? winEnd : winStart)),
+        kind: 'renew',
+        dateText: fmtDate(winStart) + ' ~ ' + fmtDate(winEnd),
+        badge: rBadge,
+        title: '④ 갱신요구권 행사 기간 — 만료 6개월 전 ~ 2개월 전',
+        lead: '만기일 ' + fmtDate(s.dEnd) + ' 기준이에요. 이 기간에 임대인에게 <b>\'갱신요구\'</b> 의사를 알리세요. (문자·내용증명 등 기록이 남는 방법)',
+        list: [
+          '한 번 요구하면 <b>2년 더</b> 살 수 있어요. 임대료 인상은 <b>5% 이내</b>이고, 한 번 올리면 1년 안에 또 올리지 못해요.',
+          '이 기간에 요구하지 않으면 <b>묵시적 갱신(2년 자동 연장)</b>돼요. 그 경우에도 3개월 전에 통지하면 해지할 수 있어요.',
+          '임대인이 갱신을 거절하려면 만료 6개월 전 ~ 2개월 전 사이에 통지해야 해요.'
+        ],
+        short: '갱신요구권 행사 기간 시작'
+      });
+    }
+
+    if (!items.length){
+      box.innerHTML = '<div class="empty-tl">계약일·잔금일·만기일 중 하나라도 넣으면<br>해야 할 일과 날짜를 순서대로 계산해 드려요.</div>';
+      return;
+    }
+
+    items.sort(function(a, b){ return a.sort - b.sort; });
+
+    /* 가장 가까운 할 일 */
+    var upcoming = items.filter(function(it){ return it.badge.cls === 'today' || it.badge.cls === 'soon' || it.badge.cls === 'future'; });
+    var nextText;
+    if (upcoming.length){
+      var nx = upcoming[0];
+      nextText = nx.short + ' · ' + fmtDate(nx.sort) + ' (' + nx.badge.text + ')';
+    } else {
+      nextText = '기한이 지난 일정이 있어요. 위 타임라인을 확인하세요.';
+    }
+
+    var html = '';
+    html += '<div class="card tl-summary">' +
+      '<div class="tl-today">오늘은 <b>' + fmtDate(t) + '</b> — 이 기기의 오늘 날짜 기준이에요.</div>' +
+      '<div class="tl-next">가장 가까운 할 일: ' + esc(nextText) + '</div>' +
+      '</div>';
+    if (dateWarning) html += '<div class="warn-box">⚠️ ' + esc(dateWarning) + '</div>';
+
+    items.forEach(function(it){
+      var badge = it.badge;
+      html += '<article class="tl-item tl-' + it.kind + '">' +
+        '<div class="tl-when"><span class="tl-date">' + esc(it.dateText) + '</span><span class="tl-dday ' + badge.cls + '">' + esc(badge.text) + '</span></div>' +
+        '<h3 class="tl-title">' + esc(it.title) + '</h3>' +
+        '<p class="tl-lead">' + it.lead + '</p>' +
+        (it.list && it.list.length ? '<ul class="tl-list">' + it.list.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
+      '</article>';
+    });
+    html += '<p class="fine">날짜 계산은 이 기기의 오늘 날짜를 기준으로 하며, 제도 기준일은 2026-12-18이에요. 공휴일은 따로 반영하지 않았으니 여유 있게 진행하세요.</p>';
+    box.innerHTML = html;
+  }
+
+  /* =========================================================
+     recalc + events
+  ========================================================= */
+  var recalcTimer = null;
+  function recalc(fullClause){
+    updateDynamicFields();
+    updateReadouts();
+    renderResult1();
+    renderTimeline();
+    if (fullClause) renderClauseResults(true);
+    else renderClauseResults(false);
+  }
+  function scheduleRecalc(){
+    clearTimeout(recalcTimer);
+    recalcTimer = setTimeout(function(){ recalc(false); }, 160);
+  }
+
+  /* money inputs: 숫자만 입력, 포커스 시 콤마 제거, 블러 시 콤마 추가 */
+  ['deposit', 'monthly', 'price', 'seniorDebt', 'seniorDeposits'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('focus', function(){
+      /* 탭하면 기존 숫자를 모두 선택해, 새 숫자를 치면 바로 바뀌게 한다 */
+      if (el.value){ try { el.select(); } catch (e){} }
+    });
+    el.addEventListener('input', function(){
+      var cleaned = el.value.replace(/[^0-9]/g, '');
+      if (cleaned.length > 7) cleaned = cleaned.slice(0, 7);
+      if (el.value !== cleaned) el.value = cleaned;
+      updateDynamicFields();
+      updateReadouts();
+      scheduleRecalc();
+    });
+    el.addEventListener('blur', function(){
+      var n = parseDigits(el.value);
+      el.value = n ? n.toLocaleString('ko-KR') : '';
+      recalc(false);
+    });
+  });
+
+  /* radios */
+  $$('#panel-1 input[type="radio"]').forEach(function(r){
+    r.addEventListener('change', function(){ recalc(false); });
+  });
+
+  /* dates */
+  ['dContract', 'dBalance', 'dEnd'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', function(){ recalc(false); });
+    el.addEventListener('input', function(){ scheduleRecalc(); });
+  });
+
+  /* clause textarea */
+  var clauseTa = $('#clauseText');
+  if (clauseTa){
+    clauseTa.addEventListener('input', scheduleRecalc);
+  }
+
+  $('#btnDiagnose').addEventListener('click', function(){
+    var s = readState();
+    if (s.deposit <= 0){
+      $('#deposit').focus();
+      showToast('보증금을 먼저 입력해 주세요.');
+      return;
+    }
+    if (s.price <= 0){
+      $('#price').focus();
+      showToast((s.priceMode === 'official' ? '공시가격' : '시세') + '을 입력해 주세요.');
+      return;
+    }
+    var el = $('#result1');
+    var tabsH = $('.tabs') ? $('.tabs').offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - tabsH - 10;
+    window.scrollTo(0, Math.max(0, y));
+  });
+
+  $('#btnReset1').addEventListener('click', function(){
+    ['deposit', 'monthly', 'price', 'seniorDebt', 'seniorDeposits'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    setRadio('houseType', 'apartment');
+    setRadio('region', 'metro');
+    setRadio('priceMode', 'market');
+    setRadio('rightsIssue', 'unknown');
+    setRadio('violation', 'unknown');
+    setRadio('otherHousehold', 'unknown');
+    recalc(false);
+    showToast('금액 입력을 비웠어요.');
+  });
+
+  $('#btnClearDates').addEventListener('click', function(){
+    ['dContract', 'dBalance', 'dEnd'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = ''; });
+    recalc(false);
+    showToast('날짜를 지웠어요.');
+  });
+
+  /* example buttons */
+  $$('.ex-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = Number(btn.getAttribute('data-example'));
+      var ex = CLAUSE_EXAMPLES[idx];
+      if (!ex) return;
+      var ta = $('#clauseText');
+      var cur = ta.value.trim();
+      if (cur.indexOf(ex.text) === -1){
+        ta.value = cur ? (cur + '\n' + ex.text) : ex.text;
+      }
+      recalc(true);
+      showToast('예시 문구를 넣고 점검했어요: ' + ex.label);
+    });
+  });
+
+  $('#btnCheckClause').addEventListener('click', function(){
+    renderClauseResults(true);
+    recalc(false);
+    var box = $('#clauseResults');
+    var tabsH = $('.tabs') ? $('.tabs').offsetHeight : 0;
+    var y = box.getBoundingClientRect().top + window.pageYOffset - tabsH - 10;
+    window.scrollTo(0, Math.max(0, y));
+  });
+
+  $('#btnClearClause').addEventListener('click', function(){
+    var ta = $('#clauseText');
+    ta.value = '';
+    renderClauseResults(false);
+    recalc(false);
+    ta.focus();
+  });
+
+  /* copy buttons (delegated) */
+  document.addEventListener('click', function(e){
+    var target = e.target.closest ? e.target.closest('[data-copy-clause]') : null;
+    if (!target) return;
+    var no = Number(target.getAttribute('data-copy-clause'));
+    var c = REQUIRED_CLAUSES.filter(function(x){ return x.no === no; })[0];
+    if (!c) return;
+    handleCopy(target, c.text, no + '번 특약을 복사했어요. 계약서에 붙여넣으세요.');
+  });
+
+  $('#btnCopyAll').addEventListener('click', function(){
+    var all = '[전월세 계약 필수 특약 7종]\n\n' + REQUIRED_CLAUSES.map(function(c){
+      return c.no + '. ' + c.title + '\n' + c.text;
+    }).join('\n\n');
+    handleCopy(this, all, '필수 특약 7종을 한 번에 복사했어요.');
+  });
+
+  /* ---------------------------------------------------------
+     빠른 금액 버튼 (+1억 / +5천만 / +1천만 / 초기화)
+  --------------------------------------------------------- */
+  function setMoneyValue(id, man){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.value = man ? Number(man).toLocaleString('ko-KR') : '';
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.qbtn') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-quick-target');
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    var add = btn.getAttribute('data-quick-add');
+    if (!add){
+      el.value = '';
+    } else {
+      var next = Math.min(parseDigits(el.value) + Number(add), 9999999);
+      el.value = next.toLocaleString('ko-KR');
+    }
+    updateDynamicFields();
+    updateReadouts();
+    recalc(false);
+  });
+
+  /* ---------------------------------------------------------
+     예시로 바로 체험하기 (안전 전세 / 위험 빌라)
+  --------------------------------------------------------- */
+  function scrollToResult1(){
+    var el = $('#result1');
+    if (!el) return;
+    var tabsH = $('.tabs') ? $('.tabs').offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - tabsH - 10;
+    window.scrollTo(0, Math.max(0, y));
+  }
+  function applyDemo(kind){
+    setRadio('region', 'metro');
+    setRadio('rightsIssue', 'none');
+    setRadio('violation', 'none');
+    setRadio('otherHousehold', 'none');
+    setMoneyValue('monthly', 0);
+    setMoneyValue('seniorDeposits', 0);
+    if (kind === 'danger'){
+      /* 위험 빌라: 공시가격 2억 원짜리 빌라에 보증금 2억 3천 + 선순위 3천 → 126% 룰 초과 */
+      setRadio('houseType', 'villa');
+      setRadio('priceMode', 'official');
+      setMoneyValue('deposit', 23000);
+      setMoneyValue('price', 20000);
+      setMoneyValue('seniorDebt', 3000);
+      showToast('위험 빌라 예시를 채웠어요. 아래 결과를 확인하세요.');
+    } else {
+      /* 안전 전세: 아파트 시세 3억, 보증금 2억, 선순위 없음 → 안전 */
+      setRadio('houseType', 'apartment');
+      setRadio('priceMode', 'market');
+      setMoneyValue('deposit', 20000);
+      setMoneyValue('price', 30000);
+      setMoneyValue('seniorDebt', 0);
+      showToast('안전 전세 예시를 채웠어요. 아래 결과를 확인하세요.');
+    }
+    recalc(false);
+    scrollToResult1();
+  }
+  var btnDemoSafe = $('#btnDemoSafe');
+  if (btnDemoSafe) btnDemoSafe.addEventListener('click', function(){ applyDemo('safe'); });
+  var btnDemoDanger = $('#btnDemoDanger');
+  if (btnDemoDanger) btnDemoDanger.addEventListener('click', function(){ applyDemo('danger'); });
+
+  /* init */
+  renderRequiredClauses();
+  updateDynamicFields();
+  updateReadouts();
+  renderResult1();
+  renderTimeline();
+
+})();
+</script>
+</body>
+</html>
